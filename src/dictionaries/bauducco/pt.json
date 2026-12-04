@@ -1,15 +1,16 @@
 {
   "meta": {
-    "title": "Apresentação Pessoal — Jônatas na Bauducco",
-    "description": "Apresentação pessoal de Jônatas Nascimento (Jhon) — quem eu sou, minha história pessoal e meu dia a dia na Bauducco."
+    "title": "Apresentação — Jônatas Nascimento | Field Support Bauducco",
+    "description": "Apresentação pessoal e rotina de Jônatas Nascimento (Jhon) — Field Support N2 (Infraestrutura de TI) no Polo Sul de Minas da Bauducco."
   },
   "toolbar": {
-    "deckBadge": "Apresentação Pessoal • Bauducco",
+    "deckBadge": "Apresentação • Bauducco",
     "slideOf": "Slide :current de :total",
     "prev": "Anterior",
     "next": "Próximo",
     "start": "Começar Apresentação",
     "restart": "Voltar ao Início",
+    "notesToggle": "Roteiro",
     "gridToggle": "Grade de Slides",
     "singleView": "Modo Apresentação",
     "fullscreen": "Tela Cheia",
@@ -18,166 +19,222 @@
     "backPortfolio": "Portfólio",
     "slidesNavLabel": "Navegação de slides",
     "goToSlide": "Ir para o slide :num: :title",
-    "keyboardHint": "Use as setas ← → ou Espaço para avançar • G para grade • F para tela cheia"
+    "keyboardHint": "Setas ← → ou Espaço avançam • N abre o roteiro de fala • G grade • F tela cheia",
+    "speakerNotesLabel": "Cola Rápida de Fala (este painel não aparece na impressão/PDF)"
   },
   "slides": {
     "cover": {
       "navTitle": "Boas-vindas",
-      "eyebrow": "QUEM SOU EU • UNIDADE EXTREMA - MG",
-      "greeting": "Prazer, pessoal! Eu sou o",
+      "eyebrow": "QUEM SOU EU • INFRAESTRUTURA DE TI • SUL DE MINAS",
+      "greeting": "Olá, pessoal! Eu sou o",
       "name": "Jônatas Nascimento",
-      "nickname": "Mas podem me chamar de Jhon!",
-      "subtitle": "Uma conversa rápida e sem formalidades sobre a minha história, o que gosto na vida pessoal e como somo no dia a dia aqui na Bauducco.",
+      "nickname": "Técnico de Suporte N2 • Field Support (pode chamar de Jhon!)",
+      "subtitle": "Um pouco sobre quem eu sou fora do crachá, minha caminhada até aqui e como atuo na linha de frente presencial apoiando as unidades da Bauducco no Sul de Minas.",
       "chips": [
-        "Extrema • Minas Gerais",
-        "Pessoas & Propósito",
-        "Orgulho em ser Bauducco"
+        "Base: CD Itapeva",
+        "CD Extrema",
+        "Fábrica Extrema",
+        "Apoio Regional MG"
       ],
-      "quote": "Acredito que os melhores resultados nascem quando unimos dedicação, simplicidade e espírito de família."
+      "quote": "Ser os olhos e as mãos de TI onde a operação acontece: cuidando de pessoas, equipamentos e processos para nada parar.",
+      "notes": "Olá pessoal, meu nome é Jônatas Nascimento (podem me chamar de Jhon). Atuo na Bauducco (Pandurata Alimentos, parceiro Quality) na equipe de Field Support (IO-Field-Support), dentro de Infraestrutura de TI. Minha base principal é o CD Itapeva, dando suporte presencial para todo o polo Sul de Minas: CD Itapeva, CD Extrema e Fábrica Extrema, além de apoios remotos para a Regional MG."
     },
-    "whoAmI": {
+    "personal": {
       "navTitle": "Quem Sou Eu",
-      "eyebrow": "01 • MINHA ESSÊNCIA E ORIGEM",
-      "title": "De onde eu venho e",
-      "highlight": "o que me formou",
-      "subtitle": "Mais do que currículo, sou feito das experiências, da minha cidade e das pessoas com quem aprendi pelo caminho.",
+      "eyebrow": "01 • ALÉM DO CRACHÁ (LADO PESSOAL)",
+      "title": "A pessoa por trás",
+      "highlight": "do suporte",
+      "subtitle": "Antes de falar de chamados e equipamentos, um pouco sobre a minha origem, meus valores em casa e o que me move.",
       "cards": [
         {
           "icon": "lucide:map-pin",
-          "tag": "Raízes",
+          "tag": "Raízes & Família",
           "title": "De Extrema - MG",
-          "body": "Moro em Extrema e tenho um carinho enorme por ver de perto como a nossa cidade pulsa trabalho, acolhimento e crescimento todos os dias."
+          "body": "Moro aqui na nossa região do Sul de Minas. Minha família é minha base, e valorizo demais conversas sinceras, boas risadas à mesa e estar presente para quem caminha comigo."
         },
         {
           "icon": "lucide:flame",
           "tag": "Escola da Vida",
-          "title": "Começo no Ritmo Intenso",
-          "body": "Comecei minha jornada no atendimento e operação no McDonald's. Foi lá que aprendi respeito por cada função, agilidade sob pressão e a nunca deixar um colega na mão."
+          "title": "Forjado no Ritmo Intenso",
+          "body": "Comecei cedo no atendimento e operação no McDonald's. Foi lá que aprendi respeito por cada função, cabeça fria na correria e a nunca deixar um colega na mão."
         },
         {
           "icon": "lucide:graduation-cap",
-          "tag": "Aprendizado Contínuo",
-          "title": "Sempre Estudando",
-          "body": "Formado pelo SENAC e estudante universitário na UNIVESP. Sou naturalmente curioso: adoro entender como as coisas funcionam para ajudar a melhorá-las."
-        }
-      ],
-      "bannerLabel": "Em uma frase",
-      "bannerText": "Sou alguém tranquilo no trato, movido por desafios práticos e que valoriza um ambiente leve e colaborativo."
-    },
-    "personal": {
-      "navTitle": "Lado Pessoal",
-      "eyebrow": "02 • FORA DO CRACHÁ",
-      "title": "Um pouco da minha",
-      "highlight": "vida pessoal",
-      "subtitle": "O que me recarrega fora do expediente, meus valores em casa e, claro, meu xodó da Bauducco.",
-      "items": [
-        {
-          "icon": "lucide:heart",
-          "title": "Família & Base",
-          "body": "Minha família e as pessoas próximas são meu ponto de equilíbrio. Valorizo conversas sinceras, boas risadas à mesa e estar presente para quem amo."
-        },
-        {
-          "icon": "lucide:compass",
-          "title": "Tempo Livre & Hobbies",
-          "body": "Fora da rotina, gosto de explorar novos projetos, ouvir boa música, aprender coisas diferentes e aproveitar momentos simples de descanso."
-        },
-        {
-          "icon": "lucide:sparkles",
-          "title": "Jeito de Ser",
-          "body": "Observador no começo, parceiro para todas as horas. Gosto de resolver problemas sem complicar e manter o bom humor mesmo nos dias mais corridos."
+          "tag": "Curiosidade & Estudos",
+          "title": "Sempre Aprendendo",
+          "body": "Formado pelo SENAC e graduando na UNIVESP. No tempo livre gosto de ouvir boa música, criar projetos práticos para facilitar o dia a dia e aprender coisas novas."
         }
       ],
       "favorite": {
         "badge": "Meu Favorito Bauducco",
-        "title": "Chocottone & Panettone com Café",
-        "body": "Não importa a época do ano: aquele cheirinho de massa fresca saindo do forno acompanhado de um café passado na hora não tem igual!",
-        "footerTag": "Tradição & Família Bauducco"
-      }
+        "text": "Impossível resistir a um Chocottone ou Panettone acompanhado de um café passado na hora!"
+      },
+      "notes": "Fora do trabalho, moro em Extrema-MG, sou muito ligado à família e comecei cedo no ritmo puxado de atendimento, o que me ensinou empatia e calma sob pressão. Estudo na UNIVESP, sou muito curioso para aprender coisas novas e sou fã declarado de Chocottone com café!"
     },
-    "role": {
-      "navTitle": "Na Bauducco",
-      "eyebrow": "03 • MEU DIA A DIA AQUI",
-      "title": "O que eu faço",
-      "highlight": "na Bauducco",
-      "subtitle": "Como atuo na prática, apoiando processos, pessoas e resultados na nossa rotina.",
-      "roleBadge": "Atuação & Rotina • Bauducco",
-      "roleHeadline": "Apoiando a operação com organização, agilidade e proximidade com o time",
-      "roleSummary": "Meu foco diário é facilitar a rotina de quem está ao meu redor: acompanhando fluxos, organizando informações importantes e ajudando para que o trabalho flua com clareza e qualidade.",
-      "pillars": [
+    "teamAndUnits": {
+      "navTitle": "Time & Unidades",
+      "eyebrow": "02 • ONDE ESTOU NA BAUDUCCO",
+      "title": "Linha de frente no",
+      "highlight": "Polo Sul de Minas",
+      "subtitle": "Enquanto o Service Desk N1 atende remotamente e o N3 cuida de servidores e nuvem, o Field Support é os 'olhos e mãos' presenciais nas unidades.",
+      "teamBanner": {
+        "badge": "Equipe IO-Field-Support • Infraestrutura de TI (Quality)",
+        "headline": "Presença próxima no chão de fábrica, nos CDs e nos escritórios",
+        "body": "Nos alinhamos todos os dias nas dailies do time para dividir demandas críticas, manter os SLAs em dia no ServiceNow e seguir os padrões da Bauducco (POFs / POPs)."
+      },
+      "units": [
+        {
+          "icon": "lucide:warehouse",
+          "badge": "Base Principal",
+          "name": "CD Itapeva",
+          "desc": "Base diária apoiando toda a operação logística, expedição, portaria e coletores."
+        },
+        {
+          "icon": "lucide:truck",
+          "badge": "Presencial",
+          "name": "CD Extrema",
+          "desc": "Cobertura local para garantir agilidade na movimentação e faturamento do CD."
+        },
+        {
+          "icon": "lucide:factory",
+          "badge": "Presencial",
+          "name": "Fábrica Extrema",
+          "desc": "Atuação direta nas linhas de produção, embalagem, relógios de ponto e áreas administrativas."
+        },
+        {
+          "icon": "lucide:globe",
+          "badge": "Apoio Remoto",
+          "name": "Regional MG",
+          "desc": "Suporte remoto complementar aos colaboradores e demandas regionais de Minas Gerais."
+        }
+      ],
+      "notes": "O time de Field Support é a linha de frente presencial de TI nas plantas, CDs e escritórios. Enquanto o N1 atende remoto e o N3 cuida de servidores/nuvem, nós somos os olhos e mãos no chão de fábrica e logística. Alinhamos tudo nas dailies, cuidando dos SLAs no ServiceNow e seguindo os POFs/POPs nas 3 unidades do Sul de Minas + Regional MG."
+    },
+    "dailyRoutine": {
+      "navTitle": "Meu Dia a Dia",
+      "eyebrow": "03 • O QUE EU FAÇO NA PRÁTICA",
+      "title": "Quatro frentes da",
+      "highlight": "minha rotina",
+      "subtitle": "Um dia a dia dinâmico que vai da mesa do escritório até as linhas de embalagem e docas de expedição.",
+      "fronts": [
         {
           "step": "01",
-          "icon": "lucide:clipboard-check",
-          "title": "Acompanhamento da Rotina",
-          "body": "Estar atento às demandas do dia a dia da área, garantindo que cada etapa aconteça no tempo certo e com atenção aos detalhes."
+          "icon": "lucide:scan-barcode",
+          "title": "Operação, Fábrica & Logística",
+          "body": "Configuração e manutenção de coletores de dados (inclusive grandes lotes de 20+ de uma vez no CD), impressoras térmicas Zebra de etiquetas, leitores de código de barras nas linhas, impressoras HP, relógios de ponto e TVs Progic."
         },
         {
           "step": "02",
-          "icon": "lucide:bar-chart-3",
-          "title": "Organização & Visibilidade",
-          "body": "Estruturar dados, controles e acompanhamentos de forma simples e visual para apoiar decisões rápidas e seguras da equipe."
+          "icon": "lucide:laptop",
+          "title": "Estações & Onboardings",
+          "body": "Preparação, domínio/Intune e entrega de notebooks e desktops para novos colaboradores, configuração de Office 365 e SAP, além de resolver travamentos, lentidão e BitLocker."
         },
         {
           "step": "03",
-          "icon": "lucide:handshake",
-          "title": "Ponte Entre Pessoas",
-          "body": "Trocar ideias com diferentes setores, ouvir quem vive a operação na prática e ajudar a destravar o que for preciso."
-        }
-      ]
-    },
-    "workStyle": {
-      "navTitle": "Como Trabalho",
-      "eyebrow": "04 • MEUS PILARES NO TIME",
-      "title": "Como gosto de",
-      "highlight": "construir junto",
-      "subtitle": "Quatro atitudes que levo comigo todos os dias no convívio com os colegas.",
-      "values": [
-        {
-          "icon": "lucide:users",
-          "title": "Parceria de Verdade",
-          "body": "Ninguém constrói nada grande sozinho. Gosto de somar, compartilhar o que sei e aprender com quem tem mais estrada."
+          "icon": "lucide:network",
+          "title": "Infra Local & Redes",
+          "body": "Troca e crimpagem de cabos, testes de pontos de rede, checagem física de switches e antenas Wi-Fi junto ao NOC, e acompanhamento de fornecedores terceiros na planta (reconhecimento facial, impressoras)."
         },
         {
-          "icon": "lucide:wrench",
-          "title": "Mão na Massa",
-          "body": "Prefiro estar perto de onde as coisas acontecem, entendendo a realidade antes de sugerir qualquer melhoria."
+          "step": "04",
+          "icon": "lucide:zap",
+          "title": "Fila ServiceNow & Agilidade",
+          "body": "Gestão ativa de incidentes e requisições priorizando sempre o que pode parar a operação — usando também automações próprias para agilizar registros, consultas de POPs e alinhamentos."
+        }
+      ],
+      "notes": "Meu dia a dia tem 4 frentes principais: 1) Chão de fábrica e CD (coletores em lote, impressoras Zebra, leitores de linha, ponto e TVs Progic); 2) Notebooks, desktops e onboardings com Intune, Office 365 e SAP; 3) Cabos, pontos de rede, switches/Wi-Fi com o NOC e acompanhamento de terceiros; 4) Gestão de fila e SLA no ServiceNow priorizando o que pode parar a operação, com apoio de automações próprias."
+    },
+    "connections": {
+      "navTitle": "Parcerias & Áreas",
+      "eyebrow": "04 • PONTE ENTRE PESSOAS E SETORES",
+      "title": "Com quais áreas eu",
+      "highlight": "mais converso",
+      "subtitle": "Por ser o ponto focal local em 3 unidades, tenho o privilégio de conversar todos os dias com praticamente a empresa inteira.",
+      "business": {
+        "badge": "Áreas de Negócio & Operação",
+        "title": "Quem vive a fábrica, o CD e o escritório",
+        "items": [
+          {
+            "name": "Logística, Expedição & Portaria",
+            "detail": "Fluxo de docas, coletores, etiquetas e liberações críticas."
+          },
+          {
+            "name": "Produção & Manutenção (PCM)",
+            "detail": "Estações de linha, leitores de embalagem e continuidade fabril."
+          },
+          {
+            "name": "RH & Segurança do Trabalho",
+            "detail": "Onboardings de novos talentos, relógios de ponto e acessos físicos."
+          },
+          {
+            "name": "Qualidade & Comunicação Interna",
+            "detail": "Apoio às rotinas da planta e TVs corporativas (Progic)."
+          }
+        ]
+      },
+      "tech": {
+        "badge": "Times Parceiros de TI",
+        "title": "Atuação integrada de ponta a ponta",
+        "items": [
+          {
+            "name": "Redes / NOC & Infraestrutura N3",
+            "detail": "Atuação conjunta em switches, links, Wi-Fi e infraestrutura crítica."
+          },
+          {
+            "name": "Gestão de Ativos",
+            "detail": "Controle de estoque de máquinas, periféricos e kits de boas-vindas."
+          },
+          {
+            "name": "Service Desk N1 & Telefonia Móvel",
+            "detail": "Transbordo ágil de chamados presenciais e dispositivos corporativos."
+          },
+          {
+            "name": "Acessos & Aplicações (SAP)",
+            "detail": "Garantia de que o colaborador consiga trabalhar do início ao fim."
+          }
+        ]
+      },
+      "notes": "Por ser ponto focal em 3 unidades, converso com quase toda a Bauducco! No Negócio: Logística/Expedição/Portaria, Produção e PCM, RH e Segurança do Trabalho, Qualidade e Comunicação Interna. Em TI: Redes/NOC, Infra N3, Gestão de Ativos, Service Desk N1, Telefonia Móvel e Acessos/SAP."
+    },
+    "workStyle": {
+      "navTitle": "Meu Jeito de Somar",
+      "eyebrow": "05 • MEUS PILARES NA OPERAÇÃO",
+      "title": "Como gosto de",
+      "highlight": "trabalhar com o time",
+      "subtitle": "Quatro princípios simples que guiam cada atendimento meu nas unidades.",
+      "values": [
+        {
+          "icon": "lucide:shield-alert",
+          "title": "Operação Não Pode Parar",
+          "body": "Senso de urgência real: se uma linha de embalagem ou doca de expedição travou, essa é a prioridade zero."
+        },
+        {
+          "icon": "lucide:footprints",
+          "title": "Presença no Local",
+          "body": "Ir até onde o colega está, entender a dor de quem opera na ponta e resolver olho no olho."
         },
         {
           "icon": "lucide:message-circle",
-          "title": "Comunicação Simples",
-          "body": "Falar de forma clara, direta e respeitosa — sem complicar o que pode ser simples para todo mundo entender."
+          "title": "Zero 'Tecniquês'",
+          "body": "Falar de forma simples, clara e humana com qualquer área — da portaria à liderança."
         },
         {
-          "icon": "lucide:shield-check",
-          "title": "Calma nos Picos",
-          "body": "Em épocas intensas como grandes safras e metas altas, manter a serenidade, o cuidado e o foco na entrega."
+          "icon": "lucide:sparkles",
+          "title": "Organização & Escala",
+          "body": "Seguir os POPs com rigor e usar automações inteligentes para ganhar velocidade sem perder qualidade."
         }
-      ]
-    },
-    "inspiration": {
-      "navTitle": "Propósito & Futuro",
-      "eyebrow": "05 • O QUE ME MOVE AQUI",
-      "title": "Orgulho de fazer parte",
-      "highlight": "dessa história",
-      "leftCard": {
-        "badge": "Por que a Bauducco?",
-        "title": "Uma marca que faz parte da mesa e da memória das famílias",
-        "body": "Trabalhar na Bauducco tem um significado especial: cada detalhe do que fazemos aqui chega à casa de milhões de pessoas em momentos de união, carinho e celebração."
-      },
-      "rightTitle": "Meus próximos passos aqui dentro",
-      "goals": [
-        "Conhecer cada vez mais fundo os processos e as pessoas da nossa unidade.",
-        "Contribuir com melhorias práticas que deixem o dia a dia do time mais leve e produtivo.",
-        "Crescer junto com a Bauducco com consistência, humildade e entrega constante."
-      ]
+      ],
+      "notes": "Meu compromisso diário se resume em 4 atitudes: priorizar sempre o que pode parar a operação, estar presente no chão de fábrica e CD, conversar de forma simples sem termos difíceis, e manter organização nos processos para atender todo mundo rápido e bem."
     },
     "closing": {
       "navTitle": "Obrigado!",
-      "eyebrow": "FIM DA APRESENTAÇÃO • VAMOS CONVERSAR?",
+      "eyebrow": "FIM DA APRESENTAÇÃO • CONTE COMIGO!",
       "title": "Muito obrigado, pessoal!",
-      "subtitle": "Foi um prazer compartilhar um pouco de quem eu sou. Contem sempre comigo no dia a dia — e fica o convite para um café e uma boa conversa!",
-      "signatureRole": "Time Bauducco • Extrema - MG",
+      "subtitle": "É um orgulho enorme fazer parte do dia a dia da Bauducco aqui no Sul de Minas. Precisando no CD Itapeva, CD Extrema ou Fábrica Extrema, podem contar sempre comigo — e bora tomar um café!",
+      "signatureRole": "Field Support N2 (IO-Field-Support) • CD Itapeva | CD Extrema | Fábrica Extrema",
       "ctaRestart": "Recomeçar Slides",
-      "ctaGrid": "Ver Todos os Slides"
+      "ctaGrid": "Ver Todos os Slides",
+      "notes": "Muito obrigado pela escuta, pessoal! Contem comigo no dia a dia lá no CD Itapeva, no CD Extrema e na Fábrica Extrema. Estou sempre à disposição para somar!"
     }
   }
 }

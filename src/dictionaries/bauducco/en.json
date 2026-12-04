@@ -1,15 +1,16 @@
 {
   "meta": {
-    "title": "Personal Presentation — Jônatas at Bauducco",
-    "description": "Personal slide deck of Jônatas Nascimento (Jhon) — who I am, my personal story, and my day-to-day at Bauducco."
+    "title": "Presentation — Jônatas Nascimento | Bauducco Field Support",
+    "description": "Personal presentation and daily routine of Jônatas Nascimento (Jhon) — Field Support N2 (IT Infrastructure) at Bauducco's Southern Minas hub."
   },
   "toolbar": {
-    "deckBadge": "Personal Presentation • Bauducco",
+    "deckBadge": "Presentation • Bauducco",
     "slideOf": "Slide :current of :total",
     "prev": "Previous",
     "next": "Next",
     "start": "Start Presentation",
     "restart": "Back to Start",
+    "notesToggle": "Speaker Notes",
     "gridToggle": "Slide Grid",
     "singleView": "Slide Mode",
     "fullscreen": "Fullscreen",
@@ -18,166 +19,222 @@
     "backPortfolio": "Portfolio",
     "slidesNavLabel": "Slide navigation",
     "goToSlide": "Go to slide :num: :title",
-    "keyboardHint": "Use ← → arrows or Space to advance • G for grid • F for fullscreen"
+    "keyboardHint": "← → or Space to advance • N speaker notes • G grid • F fullscreen",
+    "speakerNotesLabel": "Quick Speaker Cue (hidden when printing/exporting PDF)"
   },
   "slides": {
     "cover": {
       "navTitle": "Welcome",
-      "eyebrow": "WHO I AM • EXTREMA - MG UNIT",
-      "greeting": "Nice to meet you all! I am",
+      "eyebrow": "WHO I AM • IT INFRASTRUCTURE • SOUTHERN MINAS HUB",
+      "greeting": "Hello everyone! I am",
       "name": "Jônatas Nascimento",
-      "nickname": "Feel free to call me Jhon!",
-      "subtitle": "A warm, informal look into my story, what I enjoy outside of work, and how I contribute every day here at Bauducco.",
+      "nickname": "Field Support N2 Technician (feel free to call me Jhon!)",
+      "subtitle": "A quick look at who I am beyond the badge, my journey so far, and how I support Bauducco's plants and distribution centers on the ground every day.",
       "chips": [
-        "Extrema • Minas Gerais",
-        "People & Purpose",
-        "Proud to be Bauducco"
+        "Base: Itapeva DC",
+        "Extrema DC",
+        "Extrema Plant",
+        "MG Regional Support"
       ],
-      "quote": "I believe the best results happen when we combine dedication, simplicity, and family spirit."
+      "quote": "Being the on-site eyes and hands of IT where operations happen — taking care of people, equipment, and workflows so nothing stops.",
+      "notes": "Hi everyone, my name is Jônatas Nascimento (Jhon). I work at Bauducco (Pandurata Alimentos, partner Quality) on the Field Support team (IO-Field-Support) within IT Infrastructure. My home base is Itapeva DC, providing on-site support across our Southern Minas hub: Itapeva DC, Extrema DC, and Extrema Plant, plus remote support for MG Regional."
     },
-    "whoAmI": {
+    "personal": {
       "navTitle": "Who I Am",
-      "eyebrow": "01 • MY ROOTS & STORY",
-      "title": "Where I come from and",
-      "highlight": "what shaped me",
-      "subtitle": "Beyond any resume, I am shaped by real-life experiences, my hometown, and the people I have learned from along the way.",
+      "eyebrow": "01 • BEYOND THE BADGE (PERSONAL SIDE)",
+      "title": "The person behind",
+      "highlight": "the support",
+      "subtitle": "Before talking about tickets and devices, here is a bit about my roots, personal values, and what drives me.",
       "cards": [
         {
           "icon": "lucide:map-pin",
-          "tag": "Roots",
+          "tag": "Roots & Family",
           "title": "From Extrema - MG",
-          "body": "Living in Extrema gives me huge pride in seeing how our city thrives on hard work, hospitality, and continuous growth."
+          "body": "Living right here in Southern Minas. My family is my foundation, and I deeply value honest conversations, sharing good moments at the table, and standing by the people I love."
         },
         {
           "icon": "lucide:flame",
           "tag": "Life School",
           "title": "Forged in Fast-Paced Operations",
-          "body": "I started my journey in frontline operations at McDonald's. That is where I learned respect for every role, agility under pressure, and true teamwork."
+          "body": "I started early in frontline operations at McDonald's. That taught me respect for every role, calm under high pressure, and true teamwork."
         },
         {
           "icon": "lucide:graduation-cap",
-          "tag": "Lifelong Learner",
-          "title": "Always Studying",
-          "body": "Graduated from SENAC and currently studying at UNIVESP. I am naturally curious and love understanding how things work so I can help make them better."
-        }
-      ],
-      "bannerLabel": "In one sentence",
-      "bannerText": "Easygoing with people, driven by practical challenges, and committed to a positive, collaborative workplace."
-    },
-    "personal": {
-      "navTitle": "Personal Side",
-      "eyebrow": "02 • BEYOND THE BADGE",
-      "title": "A glimpse into my",
-      "highlight": "personal life",
-      "subtitle": "What recharges my energy outside working hours, my personal values, and my Bauducco favorite.",
-      "items": [
-        {
-          "icon": "lucide:heart",
-          "title": "Family & Foundation",
-          "body": "My family and close friends are my anchor. I value honest conversations, good laughs around the table, and being present for the people I care about."
-        },
-        {
-          "icon": "lucide:compass",
-          "title": "Free Time & Hobbies",
-          "body": "Outside of work, I enjoy exploring creative projects, listening to music, learning new subjects, and enjoying quiet moments to recharge."
-        },
-        {
-          "icon": "lucide:sparkles",
-          "title": "My Personality",
-          "body": "Thoughtful and observant at first, a reliable teammate at all times. I love simplifying problems and keeping a positive spirit even on busy days."
+          "tag": "Curiosity & Study",
+          "title": "Always Learning",
+          "body": "SENAC graduate and Computer Engineering student at UNIVESP. In my free time I enjoy music, building practical automations, and learning new things."
         }
       ],
       "favorite": {
         "badge": "My Bauducco Favorite",
-        "title": "Chocottone & Panettone with Fresh Coffee",
-        "body": "No matter the season: that warm aroma of fresh dough paired with freshly brewed coffee is unbeatable!",
-        "footerTag": "Bauducco Tradition & Family"
-      }
+        "text": "Nothing beats a slice of Chocottone or Panettone paired with freshly brewed coffee!"
+      },
+      "notes": "Outside work, I live in Extrema-MG, value family time, and learned resilience early in fast-paced operations. I study at UNIVESP, love learning new things, and Chocottone with coffee is my all-time Bauducco favorite!"
     },
-    "role": {
-      "navTitle": "At Bauducco",
-      "eyebrow": "03 • MY DAY-TO-DAY HERE",
-      "title": "What I do",
-      "highlight": "at Bauducco",
-      "subtitle": "How I contribute in practice — supporting processes, people, and daily results.",
-      "roleBadge": "Role & Routine • Bauducco",
-      "roleHeadline": "Supporting daily operations with organization, agility, and closeness to the team",
-      "roleSummary": "My daily focus is making life easier for the people around me: tracking workflows, organizing key information, and helping our work run smoothly with clarity and quality.",
-      "pillars": [
+    "teamAndUnits": {
+      "navTitle": "Team & Units",
+      "eyebrow": "02 • WHERE I FIT AT BAUDUCCO",
+      "title": "On-site frontline across",
+      "highlight": "Southern Minas",
+      "subtitle": "While N1 Service Desk handles remote calls and N3 manages servers and cloud, Field Support serves as IT's on-site 'eyes and hands'.",
+      "teamBanner": {
+        "badge": "IO-Field-Support Team • IT Infrastructure (Quality)",
+        "headline": "Side by side with manufacturing lines, DCs, and offices",
+        "body": "We align daily in team standups to divide critical demands, keep ServiceNow SLAs on track, and follow standardized Bauducco procedures (POFs / POPs)."
+      },
+      "units": [
+        {
+          "icon": "lucide:warehouse",
+          "badge": "Main Base",
+          "name": "Itapeva DC",
+          "desc": "Daily home base supporting logistics, shipping docks, gatehouse, and handheld scanners."
+        },
+        {
+          "icon": "lucide:truck",
+          "badge": "On-Site",
+          "name": "Extrema DC",
+          "desc": "On-site coverage ensuring fast turnaround for warehouse movement and billing."
+        },
+        {
+          "icon": "lucide:factory",
+          "badge": "On-Site",
+          "name": "Extrema Plant",
+          "desc": "Direct floor support for packaging lines, time clocks, and administrative teams."
+        },
+        {
+          "icon": "lucide:globe",
+          "badge": "Remote Support",
+          "name": "MG Regional",
+          "desc": "Complementary remote assistance for regional staff across Minas Gerais."
+        }
+      ],
+      "notes": "Field Support is IT's on-site frontline across plants, DCs, and offices. We bridge N1 remote desk and N3 specialists, aligning in daily standups to keep ServiceNow SLAs green and follow POFs/POPs across 3 physical sites plus MG Regional."
+    },
+    "dailyRoutine": {
+      "navTitle": "Daily Routine",
+      "eyebrow": "03 • WHAT I DO IN PRACTICE",
+      "title": "Four pillars of my",
+      "highlight": "day-to-day",
+      "subtitle": "A dynamic routine spanning office desks, packaging lines, and shipping docks.",
+      "fronts": [
         {
           "step": "01",
-          "icon": "lucide:clipboard-check",
-          "title": "Daily Follow-Through",
-          "body": "Staying close to day-to-day demands so every step happens on time and with care for details."
+          "icon": "lucide:scan-barcode",
+          "title": "Shop Floor & Logistics",
+          "body": "Configuring and maintaining RF data collectors (including batches of 20+ devices at once), Zebra thermal label printers, packaging line barcode scanners, HP printers, time clocks, and Progic corporate TVs."
         },
         {
           "step": "02",
-          "icon": "lucide:bar-chart-3",
-          "title": "Organization & Clarity",
-          "body": "Structuring information, follow-ups, and routines clearly so the team can make quick, confident decisions."
+          "icon": "lucide:laptop",
+          "title": "Workstations & Onboardings",
+          "body": "Formatting, Intune/domain enrollment, and delivery of laptops and desktops for new hires, configuring Office 365 and SAP, and fixing freezes, slowdowns, and BitLocker issues."
         },
         {
           "step": "03",
-          "icon": "lucide:handshake",
-          "title": "Bridge Between People",
-          "body": "Collaborating across teams, listening to those on the front line, and helping unblock whatever is needed."
+          "icon": "lucide:network",
+          "title": "Local Infra & Networking",
+          "body": "RJ45 cabling and port testing, physical checks on switches and Wi-Fi access points alongside NOC, plus escorting third-party vendors on site (facial recognition, printers)."
+        },
+        {
+          "step": "04",
+          "icon": "lucide:zap",
+          "title": "ServiceNow & Agility",
+          "body": "Managing incidents and requests while prioritizing anything that could halt production or shipping — using custom scripts/automations to speed up ticket logging and POP lookups."
         }
-      ]
+      ],
+      "notes": "My routine covers 4 main fronts: 1) Shop floor & logistics (batch collectors, Zebra printers, line scanners, time clocks, Progic TVs); 2) Laptops/desktops & new-hire onboardings (Intune, M365, SAP); 3) Cabling, network ports, switches/Wi-Fi with NOC, and vendor escort; 4) ServiceNow queue & SLA management prioritizing production-critical issues."
+    },
+    "connections": {
+      "navTitle": "Partner Areas",
+      "eyebrow": "04 • BRIDGING TEAMS ACROSS 3 SITES",
+      "title": "The teams I collaborate",
+      "highlight": "with every day",
+      "subtitle": "As the local focal point across 3 facilities, I interact with nearly every area of the company daily.",
+      "business": {
+        "badge": "Business & Operations",
+        "title": "Teams running the plant, DCs, and offices",
+        "items": [
+          {
+            "name": "Logistics, Shipping & Gatehouse",
+            "detail": "Dock operations, RF collectors, thermal labels, and gate releases."
+          },
+          {
+            "name": "Production & Maintenance (PCM)",
+            "detail": "Packaging line terminals, barcode readers, and plant continuity."
+          },
+          {
+            "name": "HR & Workplace Safety",
+            "detail": "New-hire onboardings, time clocks, and physical access systems."
+          },
+          {
+            "name": "Quality & Internal Comms",
+            "detail": "Plant quality routines and Progic corporate display screens."
+          }
+        ]
+      },
+      "tech": {
+        "badge": "IT Partner Teams",
+        "title": "End-to-end teamwork across IT",
+        "items": [
+          {
+            "name": "Networking / NOC & N3 Infra",
+            "detail": "Hands-on collaboration on switches, links, Wi-Fi, and critical infra."
+          },
+          {
+            "name": "IT Asset Management",
+            "detail": "Hardware stock control, peripherals, and onboarding kits."
+          },
+          {
+            "name": "N1 Service Desk & Mobile Telephony",
+            "detail": "Seamless ticket escalation and corporate mobile devices."
+          },
+          {
+            "name": "Access & Applications (SAP)",
+            "detail": "Ensuring every colleague has the tools to work smoothly."
+          }
+        ]
+      },
+      "notes": "Across 3 sites I partner with Business teams (Logistics/Shipping/Gatehouse, Production/PCM, HR/Safety, Quality, Internal Comms) and IT teams (Networking/NOC, N3 Infra, Asset Management, N1 Service Desk, Mobile Telephony, and Access/SAP)."
     },
     "workStyle": {
       "navTitle": "How I Work",
-      "eyebrow": "04 • MY TEAM VALUES",
+      "eyebrow": "05 • MY OPERATIONAL VALUES",
       "title": "How I like to",
-      "highlight": "build together",
-      "subtitle": "Four everyday attitudes I bring to our team.",
+      "highlight": "support the team",
+      "subtitle": "Four everyday principles guiding every call I answer across our sites.",
       "values": [
         {
-          "icon": "lucide:users",
-          "title": "Genuine Partnership",
-          "body": "Nobody builds anything great alone. I love contributing, sharing what I know, and learning from experienced colleagues."
+          "icon": "lucide:shield-alert",
+          "title": "Keep Operations Moving",
+          "body": "True sense of urgency: if a packaging line or shipping dock stops, getting it back up is priority zero."
         },
         {
-          "icon": "lucide:wrench",
-          "title": "Hands-On Attitude",
-          "body": "I prefer being close to where the action happens, understanding reality before proposing improvements."
+          "icon": "lucide:footprints",
+          "title": "Present on the Floor",
+          "body": "Walking right to where colleagues work, listening firsthand, and solving problems face to face."
         },
         {
           "icon": "lucide:message-circle",
-          "title": "Simple Communication",
-          "body": "Speaking clearly, respectfully, and directly — never overcomplicating what can be simple for everyone."
+          "title": "Plain, Human Language",
+          "body": "Communicating clearly and respectfully without heavy jargon — from the gatehouse to leadership."
         },
         {
-          "icon": "lucide:shield-check",
-          "title": "Calm During Peak Seasons",
-          "body": "During high-demand seasons and big milestones, keeping a steady mindset, care, and focus on delivery."
+          "icon": "lucide:sparkles",
+          "title": "Discipline & Smart Speed",
+          "body": "Following POPs carefully and using smart automations to respond faster without cutting corners."
         }
-      ]
-    },
-    "inspiration": {
-      "navTitle": "Purpose & Future",
-      "eyebrow": "05 • WHAT INSPIRES ME HERE",
-      "title": "Proud to be part of",
-      "highlight": "this story",
-      "leftCard": {
-        "badge": "Why Bauducco?",
-        "title": "A brand present at the table and in the memories of millions of families",
-        "body": "Working at Bauducco carries special meaning: every detail of what we do here reaches millions of homes in moments of togetherness, warmth, and celebration."
-      },
-      "rightTitle": "My next steps here",
-      "goals": [
-        "Keep learning more deeply about our unit's processes and people.",
-        "Contribute practical improvements that make our team's daily routine lighter and smoother.",
-        "Grow alongside Bauducco with consistency, humility, and steady delivery."
-      ]
+      ],
+      "notes": "Four values guide me: zero downtime mindset for lines and docks, showing up in person on the floor, speaking plain human language without jargon, and combining POP discipline with smart speed."
     },
     "closing": {
       "navTitle": "Thank You!",
-      "eyebrow": "END OF PRESENTATION • LET'S CHAT!",
+      "eyebrow": "END OF PRESENTATION • COUNT ON ME!",
       "title": "Thank you so much, everyone!",
-      "subtitle": "It was a pleasure sharing a bit about who I am. You can always count on me day to day — let's grab a coffee and chat anytime!",
-      "signatureRole": "Bauducco Team • Extrema - MG",
+      "subtitle": "It is a huge source of pride supporting Bauducco's daily operations across Southern Minas. Whenever you need help at Itapeva DC, Extrema DC, or Extrema Plant, count on me — and let's grab a coffee!",
+      "signatureRole": "Field Support N2 (IO-Field-Support) • Itapeva DC | Extrema DC | Extrema Plant",
       "ctaRestart": "Restart Slides",
-      "ctaGrid": "View All Slides"
+      "ctaGrid": "View All Slides",
+      "notes": "Thank you all! You can count on me every day across Itapeva DC, Extrema DC, and Extrema Plant!"
     }
   }
 }

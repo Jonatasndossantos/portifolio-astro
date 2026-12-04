@@ -10,24 +10,30 @@ interface Props {
     lang: string;
 }
 
-interface WhoAmICard {
+interface PersonalCard {
     icon: string;
     tag: string;
     title: string;
     body: string;
 }
 
-interface PersonalItem {
+interface UnitCard {
+    icon: string;
+    badge: string;
+    name: string;
+    desc: string;
+}
+
+interface RoutineFront {
+    step: string;
     icon: string;
     title: string;
     body: string;
 }
 
-interface RolePillar {
-    step: string;
-    icon: string;
-    title: string;
-    body: string;
+interface PartnerItem {
+    name: string;
+    detail: string;
 }
 
 interface WorkValue {
@@ -48,6 +54,7 @@ interface BauduccoDictionary {
         next: string;
         start: string;
         restart: string;
+        notesToggle: string;
         gridToggle: string;
         singleView: string;
         fullscreen: string;
@@ -57,6 +64,7 @@ interface BauduccoDictionary {
         slidesNavLabel: string;
         goToSlide: string;
         keyboardHint: string;
+        speakerNotesLabel: string;
     };
     slides: {
         cover: {
@@ -68,16 +76,7 @@ interface BauduccoDictionary {
             subtitle: string;
             chips: string[];
             quote: string;
-        };
-        whoAmI: {
-            navTitle: string;
-            eyebrow: string;
-            title: string;
-            highlight: string;
-            subtitle: string;
-            cards: WhoAmICard[];
-            bannerLabel: string;
-            bannerText: string;
+            notes: string;
         };
         personal: {
             navTitle: string;
@@ -85,24 +84,53 @@ interface BauduccoDictionary {
             title: string;
             highlight: string;
             subtitle: string;
-            items: PersonalItem[];
+            cards: PersonalCard[];
             favorite: {
                 badge: string;
-                title: string;
-                body: string;
-                footerTag: string;
+                text: string;
             };
+            notes: string;
         };
-        role: {
+        teamAndUnits: {
             navTitle: string;
             eyebrow: string;
             title: string;
             highlight: string;
             subtitle: string;
-            roleBadge: string;
-            roleHeadline: string;
-            roleSummary: string;
-            pillars: RolePillar[];
+            teamBanner: {
+                badge: string;
+                headline: string;
+                body: string;
+            };
+            units: UnitCard[];
+            notes: string;
+        };
+        dailyRoutine: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            fronts: RoutineFront[];
+            notes: string;
+        };
+        connections: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            business: {
+                badge: string;
+                title: string;
+                items: PartnerItem[];
+            };
+            tech: {
+                badge: string;
+                title: string;
+                items: PartnerItem[];
+            };
+            notes: string;
         };
         workStyle: {
             navTitle: string;
@@ -111,19 +139,7 @@ interface BauduccoDictionary {
             highlight: string;
             subtitle: string;
             values: WorkValue[];
-        };
-        inspiration: {
-            navTitle: string;
-            eyebrow: string;
-            title: string;
-            highlight: string;
-            leftCard: {
-                badge: string;
-                title: string;
-                body: string;
-            };
-            rightTitle: string;
-            goals: string[];
+            notes: string;
         };
         closing: {
             navTitle: string;
@@ -133,6 +149,7 @@ interface BauduccoDictionary {
             signatureRole: string;
             ctaRestart: string;
             ctaGrid: string;
+            notes: string;
         };
     };
 }
@@ -141,17 +158,17 @@ const { lang = "pt" } = Astro.props;
 const translatePath = useTranslatedPath(lang);
 const deck = (await getTranslations(lang, "bauducco")) as unknown as BauduccoDictionary;
 
-const slideTitles = [
-    deck.slides.cover.navTitle,
-    deck.slides.whoAmI.navTitle,
-    deck.slides.personal.navTitle,
-    deck.slides.role.navTitle,
-    deck.slides.workStyle.navTitle,
-    deck.slides.inspiration.navTitle,
-    deck.slides.closing.navTitle,
+const slideMeta = [
+    { title: deck.slides.cover.navTitle, notes: deck.slides.cover.notes },
+    { title: deck.slides.personal.navTitle, notes: deck.slides.personal.notes },
+    { title: deck.slides.teamAndUnits.navTitle, notes: deck.slides.teamAndUnits.notes },
+    { title: deck.slides.dailyRoutine.navTitle, notes: deck.slides.dailyRoutine.notes },
+    { title: deck.slides.connections.navTitle, notes: deck.slides.connections.notes },
+    { title: deck.slides.workStyle.navTitle, notes: deck.slides.workStyle.notes },
+    { title: deck.slides.closing.navTitle, notes: deck.slides.closing.notes },
 ];
 
-const totalSlides = slideTitles.length;
+const totalSlides = slideMeta.length;
 const formatSlideOf = (current: number) =>
     deck.toolbar.slideOf
         .replace(":current", String(current))
@@ -186,7 +203,7 @@ const formatSlideOf = (current: number) =>
 
         <!-- Screen Reader Live Slide Announcer -->
         <div id="slide-announcer" class="sr-only" aria-live="polite" aria-atomic="true">
-            {formatSlideOf(1)} — {slideTitles[0]}
+            {formatSlideOf(1)} — {slideMeta[0].title}
         </div>
 
         <!-- Top Presentation Control Bar -->
@@ -206,7 +223,6 @@ const formatSlideOf = (current: number) =>
                     </a>
 
                     <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-box bg-primary text-primary-content shadow-sm">
-                        <!-- Decorative Wheat Emblem -->
                         <svg
                             aria-hidden="true"
                             viewBox="0 0 24 24"
@@ -243,18 +259,32 @@ const formatSlideOf = (current: number) =>
                     </div>
                 </div>
 
-                <!-- Right: Deck Mode Actions + Theme & Language -->
+                <!-- Right: Speaker Notes, Grid, Print, Fullscreen, Theme & Language -->
                 <div class="flex items-center gap-2">
+                    <button
+                        id="btn-toggle-notes"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label={deck.toolbar.notesToggle}
+                        title={`${deck.toolbar.notesToggle} (N)`}
+                        class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer"
+                    >
+                        <Icon name="lucide:mic" class="size-4" aria-hidden="true" />
+                        <span class="hidden lg:inline text-xs font-semibold">
+                            {deck.toolbar.notesToggle}
+                        </span>
+                    </button>
+
                     <button
                         id="btn-toggle-grid"
                         type="button"
                         aria-pressed="false"
                         aria-label={deck.toolbar.gridToggle}
-                        title={deck.toolbar.gridToggle}
+                        title={`${deck.toolbar.gridToggle} (G)`}
                         class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer"
                     >
                         <Icon name="lucide:layout-grid" class="size-4" aria-hidden="true" />
-                        <span id="btn-toggle-grid-text" class="hidden lg:inline text-xs font-semibold">
+                        <span id="btn-toggle-grid-text" class="hidden xl:inline text-xs font-semibold">
                             {deck.toolbar.gridToggle}
                         </span>
                     </button>
@@ -267,7 +297,7 @@ const formatSlideOf = (current: number) =>
                         class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer hidden sm:inline-flex"
                     >
                         <Icon name="lucide:printer" class="size-4" aria-hidden="true" />
-                        <span class="hidden xl:inline text-xs font-semibold">{deck.toolbar.print}</span>
+                        <span class="hidden 2xl:inline text-xs font-semibold">{deck.toolbar.print}</span>
                     </button>
 
                     <button
@@ -275,7 +305,7 @@ const formatSlideOf = (current: number) =>
                         type="button"
                         aria-pressed="false"
                         aria-label={deck.toolbar.fullscreen}
-                        title={deck.toolbar.fullscreen}
+                        title={`${deck.toolbar.fullscreen} (F)`}
                         class="btn btn-sm btn-secondary text-secondary-content gap-1.5 rounded-box font-bold cursor-pointer shadow-sm"
                     >
                         <Icon name="lucide:maximize-2" class="size-4" aria-hidden="true" />
@@ -295,7 +325,7 @@ const formatSlideOf = (current: number) =>
             id="slides-viewport"
             aria-roledescription="carousel"
             aria-label={deck.meta.title}
-            class="relative z-10 flex-1 flex items-center justify-center w-full px-3 sm:px-6 lg:px-10 py-4 sm:py-6 print:p-0 print:block"
+            class="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-3 sm:px-6 lg:px-10 py-4 sm:py-6 gap-4 print:p-0 print:block"
         >
             <div
                 id="slides-container"
@@ -307,12 +337,12 @@ const formatSlideOf = (current: number) =>
                 <article
                     data-slide-index="0"
                     data-slide-title={deck.slides.cover.navTitle}
+                    data-slide-notes={deck.slides.cover.notes}
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`1 / ${totalSlides}: ${deck.slides.cover.navTitle}`}
                     class="ppt-slide bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex flex-col justify-between min-h-[540px] lg:min-h-[600px]"
                 >
-                    <!-- Signature Bauducco Dual Top Ribbon -->
                     <div aria-hidden="true" class="h-3 w-full flex">
                         <div class="w-2/3 bg-primary"></div>
                         <div class="w-1/3 bg-secondary"></div>
@@ -325,15 +355,15 @@ const formatSlideOf = (current: number) =>
                                 {deck.slides.cover.eyebrow}
                             </span>
 
-                            <div class="space-y-2">
+                            <div class="space-y-2.5">
                                 <p class="text-lg sm:text-xl font-semibold text-primary">
                                     {deck.slides.cover.greeting}
                                 </p>
                                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-base-content leading-[1.08]">
                                     {deck.slides.cover.name}
                                 </h1>
-                                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-primary-content font-bold text-sm sm:text-base mt-1 shadow-sm">
-                                    <Icon name="lucide:smile" class="size-4 text-secondary" aria-hidden="true" />
+                                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-box bg-primary text-primary-content font-bold text-sm sm:text-base mt-1 shadow-sm">
+                                    <Icon name="lucide:smile" class="size-4 text-secondary shrink-0" aria-hidden="true" />
                                     <span>{deck.slides.cover.nickname}</span>
                                 </div>
                             </div>
@@ -342,17 +372,24 @@ const formatSlideOf = (current: number) =>
                                 {deck.slides.cover.subtitle}
                             </p>
 
-                            <!-- Quick Chips -->
-                            <div class="flex flex-wrap gap-2.5 pt-1">
-                                {deck.slides.cover.chips.map((chip) => (
-                                    <span class="px-3.5 py-1.5 rounded-full bg-base-200 border border-base-300 text-xs sm:text-sm font-bold text-base-content">
+                            <!-- Unit Coverage Chips -->
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                {deck.slides.cover.chips.map((chip, idx) => (
+                                    <span
+                                        class:list={[
+                                            "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border",
+                                            idx === 0
+                                                ? "bg-secondary text-secondary-content border-secondary shadow-xs"
+                                                : "bg-base-200 text-base-content border-base-300",
+                                        ]}
+                                    >
                                         {chip}
                                     </span>
                                 ))}
                             </div>
 
                             <!-- Start Slide Button -->
-                            <div class="pt-2 print:hidden">
+                            <div class="pt-1 print:hidden">
                                 <button
                                     type="button"
                                     data-deck-next
@@ -366,7 +403,7 @@ const formatSlideOf = (current: number) =>
 
                         <!-- Right Portrait & Quote Card -->
                         <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
-                            <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+                            <div class="relative w-52 h-52 sm:w-60 sm:h-60">
                                 <div
                                     aria-hidden="true"
                                     class="absolute -inset-3 rounded-box bg-secondary rotate-3 border-2 border-primary/20"
@@ -392,22 +429,22 @@ const formatSlideOf = (current: number) =>
                         </div>
                     </div>
 
-                    <!-- Slide Footer Strip -->
                     <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
-                        <span>Jônatas Nascimento (Jhon)</span>
+                        <span>Jônatas Nascimento (Jhon) • IO-Field-Support</span>
                         <span>01 / 0{totalSlides}</span>
                     </div>
                 </article>
 
                 <!-- ========================================================= -->
-                <!-- SLIDE 2: WHO I AM (ROOTS & ESSENCE)                       -->
+                <!-- SLIDE 2: WHO I AM (PERSONAL SIDE & FAVORITE)              -->
                 <!-- ========================================================= -->
                 <article
                     data-slide-index="1"
-                    data-slide-title={deck.slides.whoAmI.navTitle}
+                    data-slide-title={deck.slides.personal.navTitle}
+                    data-slide-notes={deck.slides.personal.notes}
                     role="group"
                     aria-roledescription="slide"
-                    aria-label={`2 / ${totalSlides}: ${deck.slides.whoAmI.navTitle}`}
+                    aria-label={`2 / ${totalSlides}: ${deck.slides.personal.navTitle}`}
                     class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
                 >
                     <div aria-hidden="true" class="h-3 w-full flex">
@@ -418,22 +455,22 @@ const formatSlideOf = (current: number) =>
                     <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
                         <div class="max-w-3xl space-y-2">
                             <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
-                                {deck.slides.whoAmI.eyebrow}
+                                {deck.slides.personal.eyebrow}
                             </span>
                             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
-                                {deck.slides.whoAmI.title}{" "}
+                                {deck.slides.personal.title}{" "}
                                 <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
-                                    {deck.slides.whoAmI.highlight}
+                                    {deck.slides.personal.highlight}
                                 </span>
                             </h2>
                             <p class="text-base sm:text-lg text-base-content/80">
-                                {deck.slides.whoAmI.subtitle}
+                                {deck.slides.personal.subtitle}
                             </p>
                         </div>
 
-                        <!-- 3 Story Cards -->
+                        <!-- 3 Personal Story Cards -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                            {deck.slides.whoAmI.cards.map((card) => (
+                            {deck.slides.personal.cards.map((card) => (
                                 <div class="p-6 rounded-box bg-base-200/80 border border-base-300 flex flex-col gap-3 shadow-sm">
                                     <div class="flex items-center justify-between">
                                         <div class="size-11 rounded-box bg-primary text-primary-content flex items-center justify-center shadow-sm">
@@ -453,32 +490,34 @@ const formatSlideOf = (current: number) =>
                             ))}
                         </div>
 
-                        <!-- Bottom Summary Strip -->
+                        <!-- Favorite Bauducco Treat Strip -->
                         <div class="p-4 sm:p-5 rounded-box bg-secondary text-secondary-content flex flex-col sm:flex-row sm:items-center gap-3 shadow-sm">
-                            <span class="badge badge-primary text-primary-content font-extrabold uppercase tracking-wider px-3 py-3 shrink-0">
-                                {deck.slides.whoAmI.bannerLabel}
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-primary-content text-xs font-extrabold uppercase tracking-wider shrink-0 w-fit">
+                                <Icon name="lucide:coffee" class="size-4" aria-hidden="true" />
+                                <span>{deck.slides.personal.favorite.badge}</span>
                             </span>
-                            <p class="font-bold text-sm sm:text-base">
-                                {deck.slides.whoAmI.bannerText}
+                            <p class="font-extrabold text-sm sm:text-base">
+                                {deck.slides.personal.favorite.text}
                             </p>
                         </div>
                     </div>
 
                     <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
-                        <span>{deck.slides.whoAmI.navTitle}</span>
+                        <span>{deck.slides.personal.navTitle}</span>
                         <span>02 / 0{totalSlides}</span>
                     </div>
                 </article>
 
                 <!-- ========================================================= -->
-                <!-- SLIDE 3: PERSONAL LIFE & BAUDUCCO FAVORITE                -->
+                <!-- SLIDE 3: TEAM & UNITS IN SOUTHERN MINAS                   -->
                 <!-- ========================================================= -->
                 <article
                     data-slide-index="2"
-                    data-slide-title={deck.slides.personal.navTitle}
+                    data-slide-title={deck.slides.teamAndUnits.navTitle}
+                    data-slide-notes={deck.slides.teamAndUnits.notes}
                     role="group"
                     aria-roledescription="slide"
-                    aria-label={`3 / ${totalSlides}: ${deck.slides.personal.navTitle}`}
+                    aria-label={`3 / ${totalSlides}: ${deck.slides.teamAndUnits.navTitle}`}
                     class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
                 >
                     <div aria-hidden="true" class="h-3 w-full flex">
@@ -487,81 +526,96 @@ const formatSlideOf = (current: number) =>
                     </div>
 
                     <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
-                        <div class="max-w-3xl space-y-2">
+                        <div class="max-w-3xl space-y-1.5">
                             <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
-                                {deck.slides.personal.eyebrow}
+                                {deck.slides.teamAndUnits.eyebrow}
                             </span>
                             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
-                                {deck.slides.personal.title}{" "}
+                                {deck.slides.teamAndUnits.title}{" "}
                                 <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
-                                    {deck.slides.personal.highlight}
+                                    {deck.slides.teamAndUnits.highlight}
                                 </span>
                             </h2>
-                            <p class="text-base sm:text-lg text-base-content/80">
-                                {deck.slides.personal.subtitle}
+                            <p class="text-sm sm:text-base text-base-content/80">
+                                {deck.slides.teamAndUnits.subtitle}
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                            <!-- 3 Personal Aspects -->
-                            <div class="lg:col-span-7 grid grid-cols-1 gap-4">
-                                {deck.slides.personal.items.map((item) => (
-                                    <div class="p-5 rounded-box bg-base-200/80 border border-base-300 flex items-start gap-4">
-                                        <div class="size-11 rounded-box bg-primary text-primary-content flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                                            <Icon name={item.icon} class="size-5" aria-hidden="true" />
+                        <!-- Field Support Team Banner -->
+                        <div class="p-5 sm:p-6 rounded-box bg-primary text-primary-content shadow-md flex flex-col gap-2">
+                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-secondary-content text-xs font-extrabold uppercase tracking-wider">
+                                {deck.slides.teamAndUnits.teamBanner.badge}
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-black leading-snug pt-0.5">
+                                {deck.slides.teamAndUnits.teamBanner.headline}
+                            </h3>
+                            <p class="text-sm sm:text-base text-primary-content/90 leading-relaxed">
+                                {deck.slides.teamAndUnits.teamBanner.body}
+                            </p>
+                        </div>
+
+                        <!-- 4 Covered Units Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {deck.slides.teamAndUnits.units.map((unit, idx) => (
+                                <div
+                                    class:list={[
+                                        "p-5 rounded-box border flex flex-col justify-between gap-3 shadow-xs",
+                                        idx === 0
+                                            ? "bg-secondary text-secondary-content border-primary/30"
+                                            : "bg-base-200/80 text-base-content border-base-300",
+                                    ]}
+                                >
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div
+                                                class:list={[
+                                                    "size-10 rounded-box flex items-center justify-center shrink-0",
+                                                    idx === 0
+                                                        ? "bg-primary text-primary-content"
+                                                        : "bg-secondary text-secondary-content",
+                                                ]}
+                                            >
+                                                <Icon name={unit.icon} class="size-5" aria-hidden="true" />
+                                            </div>
+                                            <span
+                                                class:list={[
+                                                    "px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider",
+                                                    idx === 0
+                                                        ? "bg-primary text-primary-content"
+                                                        : "bg-base-100 text-primary border border-base-300",
+                                                ]}
+                                            >
+                                                {unit.badge}
+                                            </span>
                                         </div>
-                                        <div class="space-y-1">
-                                            <h3 class="text-lg font-extrabold text-base-content">
-                                                {item.title}
-                                            </h3>
-                                            <p class="text-sm sm:text-base text-base-content/85 leading-relaxed">
-                                                {item.body}
-                                            </p>
-                                        </div>
+                                        <h4 class="text-lg font-black leading-tight pt-1">
+                                            {unit.name}
+                                        </h4>
+                                        <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                                            {unit.desc}
+                                        </p>
                                     </div>
-                                ))}
-                            </div>
-
-                            <!-- Featured Bauducco Favorite Card -->
-                            <div class="lg:col-span-5 p-7 rounded-box bg-secondary text-secondary-content border-2 border-primary/25 flex flex-col justify-between gap-5 shadow-md relative overflow-hidden">
-                                <div class="space-y-4 relative z-10">
-                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-primary-content text-xs font-extrabold uppercase tracking-wider shadow-sm">
-                                        <Icon name="lucide:coffee" class="size-4" aria-hidden="true" />
-                                        <span>{deck.slides.personal.favorite.badge}</span>
-                                    </span>
-
-                                    <h3 class="text-2xl sm:text-3xl font-black leading-tight">
-                                        {deck.slides.personal.favorite.title}
-                                    </h3>
-
-                                    <p class="text-base font-medium leading-relaxed opacity-95">
-                                        {deck.slides.personal.favorite.body}
-                                    </p>
                                 </div>
-
-                                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest opacity-80 relative z-10 pt-2 border-t border-secondary-content/20">
-                                    <Icon name="lucide:award" class="size-4" aria-hidden="true" />
-                                    <span>{deck.slides.personal.favorite.footerTag}</span>
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
 
                     <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
-                        <span>{deck.slides.personal.navTitle}</span>
+                        <span>{deck.slides.teamAndUnits.navTitle}</span>
                         <span>03 / 0{totalSlides}</span>
                     </div>
                 </article>
 
                 <!-- ========================================================= -->
-                <!-- SLIDE 4: WHAT I DO AT BAUDUCCO                            -->
+                <!-- SLIDE 4: MY DAILY ROUTINE IN PRACTICE (4 FRONTS)          -->
                 <!-- ========================================================= -->
                 <article
                     data-slide-index="3"
-                    data-slide-title={deck.slides.role.navTitle}
+                    data-slide-title={deck.slides.dailyRoutine.navTitle}
+                    data-slide-notes={deck.slides.dailyRoutine.notes}
                     role="group"
                     aria-roledescription="slide"
-                    aria-label={`4 / ${totalSlides}: ${deck.slides.role.navTitle}`}
+                    aria-label={`4 / ${totalSlides}: ${deck.slides.dailyRoutine.navTitle}`}
                     class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
                 >
                     <div aria-hidden="true" class="h-3 w-full flex">
@@ -572,73 +626,157 @@ const formatSlideOf = (current: number) =>
                     <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
                         <div class="max-w-3xl space-y-1.5">
                             <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
-                                {deck.slides.role.eyebrow}
+                                {deck.slides.dailyRoutine.eyebrow}
                             </span>
                             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
-                                {deck.slides.role.title}{" "}
+                                {deck.slides.dailyRoutine.title}{" "}
                                 <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
-                                    {deck.slides.role.highlight}
+                                    {deck.slides.dailyRoutine.highlight}
                                 </span>
                             </h2>
-                            <p class="text-base sm:text-lg text-base-content/80">
-                                {deck.slides.role.subtitle}
+                            <p class="text-sm sm:text-base text-base-content/80">
+                                {deck.slides.dailyRoutine.subtitle}
                             </p>
                         </div>
 
-                        <!-- Role Banner -->
-                        <div class="p-6 rounded-box bg-primary text-primary-content shadow-md flex flex-col gap-2">
-                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-secondary-content text-xs font-extrabold uppercase tracking-wider">
-                                {deck.slides.role.roleBadge}
-                            </span>
-                            <h3 class="text-xl sm:text-2xl font-black leading-snug pt-1">
-                                {deck.slides.role.roleHeadline}
-                            </h3>
-                            <p class="text-sm sm:text-base text-primary-content/90 leading-relaxed">
-                                {deck.slides.role.roleSummary}
-                            </p>
-                        </div>
-
-                        <!-- 3 Practical Pillars -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {deck.slides.role.pillars.map((pillar) => (
-                                <div class="p-5 rounded-box bg-base-200/80 border border-base-300 flex flex-col gap-2.5">
-                                    <div class="flex items-center justify-between">
-                                        <span class="px-2.5 py-1 rounded-md bg-secondary text-secondary-content font-black text-xs">
-                                            {pillar.step}
+                        <!-- 2x2 Bento Grid of Daily Responsibilities -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 items-stretch">
+                            {deck.slides.dailyRoutine.fronts.map((front) => (
+                                <div class="p-5 sm:p-6 rounded-box bg-base-200/80 border border-base-300 flex items-start gap-4 shadow-xs">
+                                    <div class="flex flex-col items-center gap-1.5 shrink-0">
+                                        <div class="size-11 rounded-box bg-primary text-primary-content flex items-center justify-center shadow-sm">
+                                            <Icon name={front.icon} class="size-5" aria-hidden="true" />
+                                        </div>
+                                        <span class="px-2 py-0.5 rounded-md bg-secondary text-secondary-content font-black text-[11px]">
+                                            {front.step}
                                         </span>
-                                        <Icon name={pillar.icon} class="size-5 text-primary" aria-hidden="true" />
                                     </div>
-                                    <h4 class="text-lg font-extrabold text-base-content">
-                                        {pillar.title}
-                                    </h4>
-                                    <p class="text-sm text-base-content/85 leading-relaxed">
-                                        {pillar.body}
-                                    </p>
+                                    <div class="space-y-1.5">
+                                        <h3 class="text-lg sm:text-xl font-extrabold text-base-content leading-snug">
+                                            {front.title}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-base-content/85 leading-relaxed">
+                                            {front.body}
+                                        </p>
+                                    </div>
                                 </div>
                             ))}
                         </div>
                     </div>
 
                     <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
-                        <span>{deck.slides.role.navTitle}</span>
+                        <span>{deck.slides.dailyRoutine.navTitle}</span>
                         <span>04 / 0{totalSlides}</span>
                     </div>
                 </article>
 
                 <!-- ========================================================= -->
-                <!-- SLIDE 5: HOW I WORK WITH THE TEAM                         -->
+                <!-- SLIDE 5: AREAS & TEAMS I TALK TO EVERY DAY                -->
                 <!-- ========================================================= -->
                 <article
                     data-slide-index="4"
-                    data-slide-title={deck.slides.workStyle.navTitle}
+                    data-slide-title={deck.slides.connections.navTitle}
+                    data-slide-notes={deck.slides.connections.notes}
                     role="group"
                     aria-roledescription="slide"
-                    aria-label={`5 / ${totalSlides}: ${deck.slides.workStyle.navTitle}`}
+                    aria-label={`5 / ${totalSlides}: ${deck.slides.connections.navTitle}`}
                     class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
                 >
                     <div aria-hidden="true" class="h-3 w-full flex">
                         <div class="w-2/3 bg-primary"></div>
                         <div class="w-1/3 bg-secondary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+                        <div class="max-w-3xl space-y-1.5">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.connections.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.connections.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.connections.highlight}
+                                </span>
+                            </h2>
+                            <p class="text-sm sm:text-base text-base-content/80">
+                                {deck.slides.connections.subtitle}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1 items-stretch">
+                            <!-- Left Column: Business & Plant Operations -->
+                            <div class="p-6 rounded-box bg-base-200 border-2 border-secondary flex flex-col justify-between gap-4">
+                                <div class="space-y-1.5">
+                                    <span class="badge badge-secondary text-secondary-content font-extrabold uppercase tracking-wider px-3 py-3 text-xs">
+                                        {deck.slides.connections.business.badge}
+                                    </span>
+                                    <h3 class="text-xl font-black text-base-content pt-1">
+                                        {deck.slides.connections.business.title}
+                                    </h3>
+                                </div>
+
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {deck.slides.connections.business.items.map((item) => (
+                                        <li class="p-3.5 rounded-box bg-base-100 border border-base-300 space-y-1">
+                                            <p class="font-extrabold text-sm text-primary leading-snug">
+                                                {item.name}
+                                            </p>
+                                            <p class="text-xs text-base-content/80 leading-relaxed">
+                                                {item.detail}
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <!-- Right Column: IT Partner Teams -->
+                            <div class="p-6 rounded-box bg-neutral text-neutral-content flex flex-col justify-between gap-4 shadow-md">
+                                <div class="space-y-1.5">
+                                    <span class="badge badge-primary text-primary-content font-extrabold uppercase tracking-wider px-3 py-3 text-xs">
+                                        {deck.slides.connections.tech.badge}
+                                    </span>
+                                    <h3 class="text-xl font-black text-neutral-content pt-1">
+                                        {deck.slides.connections.tech.title}
+                                    </h3>
+                                </div>
+
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {deck.slides.connections.tech.items.map((item) => (
+                                        <li class="p-3.5 rounded-box bg-base-100 text-base-content space-y-1">
+                                            <p class="font-extrabold text-sm text-primary leading-snug">
+                                                {item.name}
+                                            </p>
+                                            <p class="text-xs text-base-content/80 leading-relaxed">
+                                                {item.detail}
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.connections.navTitle}</span>
+                        <span>05 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 6: HOW I WORK WITH THE TEAM                         -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="5"
+                    data-slide-title={deck.slides.workStyle.navTitle}
+                    data-slide-notes={deck.slides.workStyle.notes}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`6 / ${totalSlides}: ${deck.slides.workStyle.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-1/3 bg-secondary"></div>
+                        <div class="w-2/3 bg-primary"></div>
                     </div>
 
                     <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
@@ -681,76 +819,6 @@ const formatSlideOf = (current: number) =>
 
                     <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
                         <span>{deck.slides.workStyle.navTitle}</span>
-                        <span>05 / 0{totalSlides}</span>
-                    </div>
-                </article>
-
-                <!-- ========================================================= -->
-                <!-- SLIDE 6: PURPOSE & NEXT STEPS AT BAUDUCCO                 -->
-                <!-- ========================================================= -->
-                <article
-                    data-slide-index="5"
-                    data-slide-title={deck.slides.inspiration.navTitle}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`6 / ${totalSlides}: ${deck.slides.inspiration.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
-                >
-                    <div aria-hidden="true" class="h-3 w-full flex">
-                        <div class="w-1/3 bg-secondary"></div>
-                        <div class="w-2/3 bg-primary"></div>
-                    </div>
-
-                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-                        <div class="max-w-3xl space-y-2">
-                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
-                                {deck.slides.inspiration.eyebrow}
-                            </span>
-                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
-                                {deck.slides.inspiration.title}{" "}
-                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
-                                    {deck.slides.inspiration.highlight}
-                                </span>
-                            </h2>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
-                            <!-- Rich Dark Cocoa Contrast Card -->
-                            <div class="lg:col-span-6 p-7 sm:p-8 rounded-box bg-neutral text-neutral-content flex flex-col justify-between gap-5 shadow-lg">
-                                <span class="badge badge-secondary text-secondary-content font-extrabold uppercase tracking-wider px-3.5 py-3">
-                                    {deck.slides.inspiration.leftCard.badge}
-                                </span>
-                                <h3 class="text-2xl sm:text-3xl font-black leading-tight">
-                                    {deck.slides.inspiration.leftCard.title}
-                                </h3>
-                                <p class="text-base text-neutral-content/90 leading-relaxed">
-                                    {deck.slides.inspiration.leftCard.body}
-                                </p>
-                            </div>
-
-                            <!-- Goals Checklist Card -->
-                            <div class="lg:col-span-6 p-7 sm:p-8 rounded-box bg-base-200 border border-base-300 flex flex-col justify-center gap-5">
-                                <h3 class="text-xl sm:text-2xl font-black text-base-content">
-                                    {deck.slides.inspiration.rightTitle}
-                                </h3>
-                                <ul class="space-y-4">
-                                    {deck.slides.inspiration.goals.map((goal) => (
-                                        <li class="flex items-start gap-3.5 p-3.5 rounded-box bg-base-100 border border-base-300 shadow-xs">
-                                            <div class="size-7 rounded-full bg-primary text-primary-content flex items-center justify-center shrink-0 mt-0.5">
-                                                <Icon name="lucide:check" class="size-4" aria-hidden="true" />
-                                            </div>
-                                            <span class="text-sm sm:text-base font-semibold text-base-content/90 leading-relaxed">
-                                                {goal}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
-                        <span>{deck.slides.inspiration.navTitle}</span>
                         <span>06 / 0{totalSlides}</span>
                     </div>
                 </article>
@@ -761,6 +829,7 @@ const formatSlideOf = (current: number) =>
                 <article
                     data-slide-index="6"
                     data-slide-title={deck.slides.closing.navTitle}
+                    data-slide-notes={deck.slides.closing.notes}
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`7 / ${totalSlides}: ${deck.slides.closing.navTitle}`}
@@ -788,7 +857,7 @@ const formatSlideOf = (current: number) =>
                                 alt={deck.slides.cover.name}
                                 width={64}
                                 height={64}
-                                class="size-12 rounded-full object-cover border-2 border-secondary"
+                                class="size-12 rounded-full object-cover border-2 border-secondary shrink-0"
                             />
                             <div class="text-left">
                                 <p class="font-black text-base leading-tight">
@@ -823,11 +892,26 @@ const formatSlideOf = (current: number) =>
                     </div>
 
                     <div class="px-6 sm:px-10 py-3 bg-neutral text-neutral-content flex items-center justify-between text-xs font-bold">
-                        <span>Jônatas Nascimento dos Santos</span>
+                        <span>Jônatas Nascimento dos Santos • Pandurata Alimentos / Bauducco</span>
                         <span>07 / 0{totalSlides}</span>
                     </div>
                 </article>
             </div>
+
+            <!-- Retractable Speaker Notes Panel (Toggled via 'N' or Toolbar Button) -->
+            <aside
+                id="speaker-notes-panel"
+                aria-live="polite"
+                class="hidden print:hidden w-full max-w-6xl mx-auto p-4 sm:p-5 rounded-box bg-neutral text-neutral-content border-2 border-secondary shadow-xl"
+            >
+                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-secondary mb-1.5">
+                    <Icon name="lucide:mic" class="size-4" aria-hidden="true" />
+                    <span>{deck.toolbar.speakerNotesLabel}</span>
+                </div>
+                <p id="speaker-notes-body" class="text-sm sm:text-base leading-relaxed font-medium">
+                    {slideMeta[0].notes}
+                </p>
+            </aside>
         </section>
 
         <!-- Bottom PowerPoint Navigation Dock -->
@@ -836,7 +920,6 @@ const formatSlideOf = (current: number) =>
             class="print:hidden relative z-30 w-full bg-base-100/90 backdrop-blur-md border-t border-base-300 px-4 sm:px-6 lg:px-10 py-3"
         >
             <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-                <!-- Prev / Slide Dots / Next -->
                 <div class="flex items-center justify-between sm:justify-center gap-3 w-full sm:w-auto">
                     <button
                         id="btn-prev-slide"
@@ -852,14 +935,14 @@ const formatSlideOf = (current: number) =>
                         aria-label={deck.toolbar.slidesNavLabel}
                         class="flex items-center gap-1.5 px-2 overflow-x-auto max-w-[55vw] sm:max-w-none"
                     >
-                        {slideTitles.map((sTitle, idx) => (
+                        {slideMeta.map((sMeta, idx) => (
                             <button
                                 type="button"
                                 data-slide-dot={idx}
                                 aria-label={deck.toolbar.goToSlide
                                     .replace(":num", String(idx + 1))
-                                    .replace(":title", sTitle)}
-                                title={`${idx + 1}. ${sTitle}`}
+                                    .replace(":title", sMeta.title)}
+                                title={`${idx + 1}. ${sMeta.title}`}
                                 aria-current={idx === 0 ? "step" : undefined}
                                 class:list={[
                                     "h-8 min-w-8 px-2 rounded-box text-xs font-extrabold transition-all duration-200 motion-reduce:transition-none cursor-pointer",
@@ -883,7 +966,6 @@ const formatSlideOf = (current: number) =>
                     </button>
                 </div>
 
-                <!-- Keyboard Shortcut Hint -->
                 <p class="hidden lg:block text-xs font-medium text-base-content/65">
                     {deck.toolbar.keyboardHint}
                 </p>
@@ -957,6 +1039,9 @@ const formatSlideOf = (current: number) =>
         const counterText = document.getElementById("deck-counter-text");
         const progressBar = document.getElementById("deck-progress-bar");
         const announcer = document.getElementById("slide-announcer");
+        const notesBtn = document.getElementById("btn-toggle-notes");
+        const notesPanel = document.getElementById("speaker-notes-panel");
+        const notesBody = document.getElementById("speaker-notes-body");
         const gridBtn = document.getElementById("btn-toggle-grid");
         const gridBtnText = document.getElementById("btn-toggle-grid-text");
         const printBtn = document.getElementById("btn-print-deck");
@@ -975,8 +1060,8 @@ const formatSlideOf = (current: number) =>
 
         let currentIndex = 0;
         let isGridView = false;
+        let isNotesOpen = false;
 
-        // Read initial slide from URL hash if present (#slide-3)
         const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
         if (hashMatch) {
             const parsed = parseInt(hashMatch[1], 10) - 1;
@@ -1027,7 +1112,14 @@ const formatSlideOf = (current: number) =>
                 progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
             }
 
-            const activeTitle = slides[currentIndex]?.dataset.slideTitle || "";
+            const activeSlide = slides[currentIndex];
+            const activeTitle = activeSlide?.dataset.slideTitle || "";
+            const activeNotes = activeSlide?.dataset.slideNotes || "";
+
+            if (notesBody) {
+                notesBody.textContent = activeNotes;
+            }
+
             if (announce && announcer) {
                 announcer.textContent = `${formattedCount} — ${activeTitle}`;
             }
@@ -1059,8 +1151,20 @@ const formatSlideOf = (current: number) =>
             updateDeckUI(false);
         }
 
+        function setNotesMode(enabled: boolean) {
+            isNotesOpen = enabled;
+            notesPanel?.classList.toggle("hidden", !isNotesOpen);
+            if (notesBtn) {
+                notesBtn.setAttribute("aria-pressed", String(isNotesOpen));
+                notesBtn.classList.toggle("btn-primary", isNotesOpen);
+                notesBtn.classList.toggle("text-primary-content", isNotesOpen);
+                notesBtn.classList.toggle("btn-ghost", !isNotesOpen);
+            }
+        }
+
         prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
         nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+        notesBtn?.addEventListener("click", () => setNotesMode(!isNotesOpen));
 
         dots.forEach((dot) => {
             dot.addEventListener("click", () => {
@@ -1122,7 +1226,6 @@ const formatSlideOf = (current: number) =>
             }
         });
 
-        // Keyboard Navigation (PowerPoint style)
         document.addEventListener("keydown", (e) => {
             if (!document.getElementById("bauducco-deck-root")) return;
             const activeTag = document.activeElement?.tagName;
@@ -1147,7 +1250,10 @@ const formatSlideOf = (current: number) =>
             } else if (e.key === "End") {
                 e.preventDefault();
                 goToSlide(total - 1);
-            } else if (e.key === "g" || e.key === "G") {
+            } else if ((e.key === "n" || e.key === "N") && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                setNotesMode(!isNotesOpen);
+            } else if ((e.key === "g" || e.key === "G") && !e.ctrlKey && !e.metaKey) {
                 e.preventDefault();
                 setGridMode(!isGridView);
             } else if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey) {
@@ -1162,7 +1268,6 @@ const formatSlideOf = (current: number) =>
             }
         });
 
-        // Touch Swipe Support for Mobile / Tablet
         let touchStartX = 0;
         let touchStartY = 0;
         container.addEventListener(
