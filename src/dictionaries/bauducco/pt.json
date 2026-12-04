@@ -1,240 +1,266 @@
 {
   "meta": {
-    "title": "Apresentação — Jônatas Nascimento | Field Support Bauducco",
-    "description": "Apresentação pessoal e rotina de Jônatas Nascimento (Jhon) — Field Support N2 (Infraestrutura de TI) no Polo Sul de Minas da Bauducco."
+    "title": "Quem Sou Eu — Jônatas (Jhon) | Bauducco TI",
+    "description": "Apresentação pessoal, trilha de carreira, fé, família e automações com IA de Jônatas Nascimento (Jhon) na Bauducco."
   },
   "toolbar": {
-    "deckBadge": "Apresentação • Bauducco",
+    "deckBadge": "Juntos a Gente Faz • TI",
     "slideOf": "Slide :current de :total",
     "prev": "Anterior",
     "next": "Próximo",
-    "start": "Começar Apresentação",
+    "start": "Conhecer Minha História",
     "restart": "Voltar ao Início",
     "notesToggle": "Roteiro",
-    "gridToggle": "Grade de Slides",
-    "singleView": "Modo Apresentação",
+    "gridToggle": "Grade",
+    "singleView": "Modo Slide",
     "fullscreen": "Tela Cheia",
-    "exitFullscreen": "Sair da Tela Cheia",
-    "print": "Salvar PDF / Imprimir",
-    "backPortfolio": "Portfólio",
+    "exitFullscreen": "Sair Tela Cheia",
+    "print": "PDF / Imprimir",
+    "backPortfolio": "Meu Site",
     "slidesNavLabel": "Navegação de slides",
     "goToSlide": "Ir para o slide :num: :title",
-    "keyboardHint": "Setas ← → ou Espaço avançam • N abre o roteiro de fala • G grade • F tela cheia",
-    "speakerNotesLabel": "Cola Rápida de Fala (este painel não aparece na impressão/PDF)"
+    "keyboardHint": "← → ou Espaço avançam • N abre cola de fala • G grade • F tela cheia",
+    "speakerNotesLabel": "Cola Rápida de Fala (oculta na projeção/impressão)"
   },
   "slides": {
     "cover": {
       "navTitle": "Boas-vindas",
-      "eyebrow": "QUEM SOU EU • INFRAESTRUTURA DE TI • SUL DE MINAS",
-      "greeting": "Olá, pessoal! Eu sou o",
+      "pill": "QUEM SOU EU • FIELD SUPPORT TI",
+      "greeting": "Prazer, pessoal! Eu sou o",
       "name": "Jônatas Nascimento",
-      "nickname": "Técnico de Suporte N2 • Field Support (pode chamar de Jhon!)",
-      "subtitle": "Um pouco sobre quem eu sou fora do crachá, minha caminhada até aqui e como atuo na linha de frente presencial apoiando as unidades da Bauducco no Sul de Minas.",
-      "chips": [
-        "Base: CD Itapeva",
-        "CD Extrema",
-        "Fábrica Extrema",
-        "Apoio Regional MG"
-      ],
-      "quote": "Ser os olhos e as mãos de TI onde a operação acontece: cuidando de pessoas, equipamentos e processos para nada parar.",
-      "notes": "Olá pessoal, meu nome é Jônatas Nascimento (podem me chamar de Jhon). Atuo na Bauducco (Pandurata Alimentos, parceiro Quality) na equipe de Field Support (IO-Field-Support), dentro de Infraestrutura de TI. Minha base principal é o CD Itapeva, dando suporte presencial para todo o polo Sul de Minas: CD Itapeva, CD Extrema e Fábrica Extrema, além de apoios remotos para a Regional MG."
-    },
-    "personal": {
-      "navTitle": "Quem Sou Eu",
-      "eyebrow": "01 • ALÉM DO CRACHÁ (LADO PESSOAL)",
-      "title": "A pessoa por trás",
-      "highlight": "do suporte",
-      "subtitle": "Antes de falar de chamados e equipamentos, um pouco sobre a minha origem, meus valores em casa e o que me move.",
-      "cards": [
-        {
-          "icon": "lucide:map-pin",
-          "tag": "Raízes & Família",
-          "title": "De Extrema - MG",
-          "body": "Moro aqui na nossa região do Sul de Minas. Minha família é minha base, e valorizo demais conversas sinceras, boas risadas à mesa e estar presente para quem caminha comigo."
-        },
-        {
-          "icon": "lucide:flame",
-          "tag": "Escola da Vida",
-          "title": "Forjado no Ritmo Intenso",
-          "body": "Comecei cedo no atendimento e operação no McDonald's. Foi lá que aprendi respeito por cada função, cabeça fria na correria e a nunca deixar um colega na mão."
-        },
-        {
-          "icon": "lucide:graduation-cap",
-          "tag": "Curiosidade & Estudos",
-          "title": "Sempre Aprendendo",
-          "body": "Formado pelo SENAC e graduando na UNIVESP. No tempo livre gosto de ouvir boa música, criar projetos práticos para facilitar o dia a dia e aprender coisas novas."
-        }
-      ],
-      "favorite": {
-        "badge": "Meu Favorito Bauducco",
-        "text": "Impossível resistir a um Chocottone ou Panettone acompanhado de um café passado na hora!"
-      },
-      "notes": "Fora do trabalho, moro em Extrema-MG, sou muito ligado à família e comecei cedo no ritmo puxado de atendimento, o que me ensinou empatia e calma sob pressão. Estudo na UNIVESP, sou muito curioso para aprender coisas novas e sou fã declarado de Chocottone com café!"
-    },
-    "teamAndUnits": {
-      "navTitle": "Time & Unidades",
-      "eyebrow": "02 • ONDE ESTOU NA BAUDUCCO",
-      "title": "Linha de frente no",
-      "highlight": "Polo Sul de Minas",
-      "subtitle": "Enquanto o Service Desk N1 atende remotamente e o N3 cuida de servidores e nuvem, o Field Support é os 'olhos e mãos' presenciais nas unidades.",
-      "teamBanner": {
-        "badge": "Equipe IO-Field-Support • Infraestrutura de TI (Quality)",
-        "headline": "Presença próxima no chão de fábrica, nos CDs e nos escritórios",
-        "body": "Nos alinhamos todos os dias nas dailies do time para dividir demandas críticas, manter os SLAs em dia no ServiceNow e seguir os padrões da Bauducco (POFs / POPs)."
-      },
-      "units": [
+      "nickname": "Mas todo mundo me chama de Jhon!",
+      "subtitle": "Técnico Field Support no Polo Sul de Minas, desenvolvedor Full-Stack apaixonado por Inteligência Artificial, líder de jovens e 'pau pra toda obra' cuidando de 3 unidades da Bauducco!",
+      "highlights": [
         {
           "icon": "lucide:warehouse",
-          "badge": "Base Principal",
-          "name": "CD Itapeva",
-          "desc": "Base diária apoiando toda a operação logística, expedição, portaria e coletores."
+          "title": "3 Unidades",
+          "desc": "CD Itapeva, CD Extrema e Fábrica"
         },
         {
-          "icon": "lucide:truck",
-          "badge": "Presencial",
-          "name": "CD Extrema",
-          "desc": "Cobertura local para garantir agilidade na movimentação e faturamento do CD."
+          "icon": "lucide:heart",
+          "title": "Família & Fé",
+          "desc": "Minha base em tudo que faço"
         },
         {
-          "icon": "lucide:factory",
-          "badge": "Presencial",
-          "name": "Fábrica Extrema",
-          "desc": "Atuação direta nas linhas de produção, embalagem, relógios de ponto e áreas administrativas."
+          "icon": "lucide:bot",
+          "title": "Dev & IA",
+          "desc": "Eng. da Computação + Automações"
         },
         {
-          "icon": "lucide:globe",
-          "badge": "Apoio Remoto",
-          "name": "Regional MG",
-          "desc": "Suporte remoto complementar aos colaboradores e demandas regionais de Minas Gerais."
+          "icon": "lucide:cookie",
+          "title": "Choco Biscuit",
+          "desc": "Meu favorito disparado da Bauducco!"
         }
       ],
-      "notes": "O time de Field Support é a linha de frente presencial de TI nas plantas, CDs e escritórios. Enquanto o N1 atende remoto e o N3 cuida de servidores/nuvem, nós somos os olhos e mãos no chão de fábrica e logística. Alinhamos tudo nas dailies, cuidando dos SLAs no ServiceNow e seguindo os POFs/POPs nas 3 unidades do Sul de Minas + Regional MG."
+      "bannerQuote": "Juntos a gente Faz",
+      "notes": "Fala pessoal! Meu nome é Jônatas Nascimento, mas podem me chamar de Jhon! Hoje vou contar de um jeito bem leve quem eu sou de verdade fora do crachá, minha família, minha fé, toda a trilha maluca de experiências que já vivi com programação e IA, e como eu somo aqui nas nossas 3 unidades da Bauducco!"
     },
-    "dailyRoutine": {
-      "navTitle": "Meu Dia a Dia",
-      "eyebrow": "03 • O QUE EU FAÇO NA PRÁTICA",
-      "title": "Quatro frentes da",
-      "highlight": "minha rotina",
-      "subtitle": "Um dia a dia dinâmico que vai da mesa do escritório até as linhas de embalagem e docas de expedição.",
+    "family": {
+      "navTitle": "Família & Extrema",
+      "pill": "01 • MINHA CASA, MINHA MÃE E O INTERIOR",
+      "title": "Entre a saudade de SP e a",
+      "highlight": "paz do interior de Extrema",
+      "subtitle": "Lá em casa somos eu, minha mãe e meu padrasto — morando bem no interiorzão afastado da cidade, numa rotina de parceria de verdade.",
+      "cards": [
+        {
+          "icon": "lucide:sparkles",
+          "step": "Memória Afetiva",
+          "title": "O Amor da Minha Vó e Ida pra SP",
+          "body": "Antigamente eu vinha pra Extrema em todo feriado possível porque minha vó morava aqui e eu amava demais estar com ela. Quando ela partiu, perdi um pouco do gosto pelo lugar e cheguei a morar sozinho lá em São Paulo."
+        },
+        {
+          "icon": "lucide:sun-moon",
+          "step": "Parceria em Casa",
+          "title": "Revezamento de Madrugada pela Mãe",
+          "body": "Vim pra cá porque meus pais se mudaram pro interior afastado e minha mãe rompeu o tendão do ombro, precisando de ajuda. Hoje eu e meu padrasto revezamos: ele trabalha de madrugada e eu acordo cedinho — quando ele tá saindo ou voltando, a gente se cruza no turno!"
+        },
+        {
+          "icon": "lucide:trees",
+          "step": "Novo Olhar",
+          "title": "Reaprendendo a Amar Esse Lugar",
+          "body": "Confesso que às vezes sinto falta da cidade grande e das oportunidades de SP, mas o interior traz uma paz que não tem preço. Estou me reencontrando aos poucos aqui e sou muito grato à Bauducco por essa fase!"
+        }
+      ],
+      "biscuitBanner": {
+        "badge": "Vício Oficial Bauducco",
+        "title": "Fã nº 1 de Choco Biscuit!",
+        "body": "Já deixo avisado pro time: meu favorito absoluto da Bauducco é o Choco Biscuit — se abrir um pacote perto de mim com um cafezinho, não sobra um pra contar história!"
+      },
+      "notes": "Em casa somos eu, minha mãe e meu padrasto, lá no interiorzão afastado de Extrema. Eu vinha muito pra cá quando minha vó era viva; quando ela se foi, fui morar sozinho em SP. Voltei porque minha mãe rompeu o tendão do ombro e precisava da gente — hoje eu e meu padrasto revezamos os horários cedinho/madrugada pra cuidar de tudo. Estou reaprendendo a amar a paz daqui e agradeço muito à Bauducco por isso. Ah, e meu favorito absoluto é Choco Biscuit!"
+    },
+    "faithAndDog": {
+      "navTitle": "Fé & Negão",
+      "pill": "02 • O QUE ME DÁ SENTIDO + MEU PARCEIRO DE 4 PATAS",
+      "title": "Um coração gigante na fé e",
+      "highlight": "o famoso Negão!",
+      "youthCard": {
+        "badge": "Assembleia de Deus • Ministério do Belém",
+        "title": "Líder de Jovens: Igreja Pequena, Coração Gigante",
+        "body": "Sou líder dos jovens na minha igreja. Encontrar Jesus foi o que deu verdadeiro sentido pra minha vida: Deus foi literalmente um Pai pra mim quando eu mais precisei, e encontrei na Palavra d'Ele as respostas exatas no momento certo. Nossa igreja é pequenininha, mas carrega um coração gigante porque é o mesmo Deus — e eu creio que Ele pode fazer muito mais na vida de cada um!",
+        "photoAlt": "Jônatas com o grupo de jovens da igreja Assembleia de Deus Ministério do Belém"
+      },
+      "dogCard": {
+        "badge": "Faltou Criatividade, Sobrou Amor!",
+        "title": "Conheça o Negão!",
+        "body": "Esse lindão na grama é o meu cachorro: o Negão! Vou ser sincero: eu não tive criatividade suficiente pra inventar um nome chique... como ele é todo pretinho, ficou Negão mesmo! Mas a gente amou tanto esse nome que todo mundo simpatiza com ele na hora.",
+        "photoAlt": "Negão, cachorro preto do Jônatas, no gramado verde"
+      },
+      "notes": "Duas partes muito especiais da minha vida pessoal: primeiro, sou líder dos jovens na Assembleia de Deus Ministério do Belém — uma igreja pequena, mas de coração gigante. Quando encontrei Jesus minha vida ganhou sentido; Deus foi um Pai pra mim quando mais precisei e na Palavra achei todas as respostas. E na outra foto está o meu cachorro lindo, o Negão: faltou criatividade pro nome porque ele é todo preto, mas a gente ama demais esse nome!"
+    },
+    "trail": {
+      "navTitle": "Minha Trilha",
+      "pill": "03 • TRILHA DE CARREIRA • TUDO QUE JÁ CONSTRUÍ",
+      "title": "A estrada que me trouxe",
+      "highlight": "até aqui",
+      "subtitle": "Do primeiro computadorzinho comprado pela minha mãe até projetos de IA, clientes no exterior e 3 unidades na Bauducco.",
+      "imageAlt": "Ilustração 3D em estilo trilha mostrando a jornada de carreira do Jônatas desde o primeiro PC até IA e Bauducco",
+      "steps": [
+        {
+          "num": "01",
+          "icon": "lucide:monitor",
+          "tag": "O Começo",
+          "title": "1º PC, Jogos & Manutenção",
+          "body": "Minha mãe comprou meu primeiro computadorzinho: jogava muito, me apaixonei por tecnologia e comecei formatando, montando e arrumando os PCs que toda mãe da vizinhança precisava."
+        },
+        {
+          "num": "02",
+          "icon": "lucide:zap",
+          "tag": "Virada de Chave",
+          "title": "McDonald's (Jovem Aprendiz)",
+          "body": "Até ali eu era 'preguiçoso' — e brinco que preguiçoso ama automatizar tudo pra ter mais precisão e menos esforço! Mas o pico do Mc me forçou a acelerar e peguei gosto pela adrenalina de entregar rápido."
+        },
+        {
+          "num": "03",
+          "icon": "lucide:award",
+          "tag": "Mão na Massa",
+          "title": "SENAC Web, Microsoft & Red Hat",
+          "body": "No Técnico em Informática p/ Internet mergulhei em POO, IA e projetos integradores super práticos. Visitei gigantes como a Microsoft e conquistei certificação Linux da Red Hat!"
+        },
+        {
+          "num": "04",
+          "icon": "lucide:brain-circuit",
+          "tag": "Quase 2 Anos",
+          "title": "Lumen: GovTech, Time & IA Pesada",
+          "body": "Não esperei faculdade pra buscar vagas! Fiz freelances, montei e liderei um time num grande sistema para prefeitura e dominei IA na prática: RAG, Chatbots, LLMs, vetorização e criação automática de documentos."
+        },
+        {
+          "num": "05",
+          "icon": "lucide:globe",
+          "tag": "Exterior & Big Data",
+          "title": "Reino Unido (UK) & SD Tech",
+          "body": "Pelo networking atendo até hoje uma agência de marketing no Reino Unido criando sites remotamente, e na SD Tech (software p/ restaurantes/garçons) crio automações de IA e cálculos em Big Data que preveem prejuízos e fazem clientes venderem mais!"
+        },
+        {
+          "num": "06",
+          "icon": "lucide:graduation-cap",
+          "tag": "Hoje & Futuro",
+          "title": "Eng. Computação + Bauducco",
+          "body": "Cursando Engenharia da Computação (UNIVESP), atuando como Dev Full-Stack e 'pau pra toda obra' na Bauducco — mirando uma futura Pós em IA e carreira global remota!"
+        }
+      ],
+      "notes": "Olhando minha trilha: 1) Comecei apaixonado pelo computadorzinho que minha mãe me deu, jogando e formatando PCs; 2) No McDonald's deixei a preguiça de lado (embora preguiçoso bom seja o que automatiza tudo!) e aprendi a voar no pico; 3) No SENAC aprendi na prática, visitei a Microsoft e tirei certificação Red Hat Linux; 4) Fiquei quase 2 anos na Lumen criando sistemas pra prefeitura com equipe e muita IA (RAG, LLMs, documentos); 5) Conquistei cliente no Reino Unido e na SD Tech vi o poder do Big Data + IA gerando vendas reais; 6) Hoje faço Engenharia da Computação e somo aqui na Bauducco!"
+    },
+    "bauduccoRole": {
+      "navTitle": "Na Bauducco",
+      "pill": "04 • PAU PRA TODA OBRA NO POLO SUL DE MINAS",
+      "title": "Cuidando de 3 unidades com",
+      "highlight": "foco total na operação",
+      "subtitle": "Na equipe IO-Field-Support (Infraestrutura de TI / Quality), sou os olhos e mãos presenciais no CD Itapeva (minha base), CD Extrema e Fábrica Extrema (+ Regional MG).",
       "fronts": [
         {
-          "step": "01",
           "icon": "lucide:scan-barcode",
-          "title": "Operação, Fábrica & Logística",
-          "body": "Configuração e manutenção de coletores de dados (inclusive grandes lotes de 20+ de uma vez no CD), impressoras térmicas Zebra de etiquetas, leitores de código de barras nas linhas, impressoras HP, relógios de ponto e TVs Progic."
+          "title": "Chão de Fábrica & Expedição",
+          "body": "Coletores de dados (até lotes de 20+ de uma vez no CD!), impressoras térmicas Zebra, leitores de linha, impressoras HP, relógios de ponto e TVs Progic."
         },
         {
-          "step": "02",
           "icon": "lucide:laptop",
-          "title": "Estações & Onboardings",
-          "body": "Preparação, domínio/Intune e entrega de notebooks e desktops para novos colaboradores, configuração de Office 365 e SAP, além de resolver travamentos, lentidão e BitLocker."
+          "title": "Notebooks, SAP & Onboardings",
+          "body": "Formatação, domínio/Intune, Office 365, SAP e entrega de máquinas para novos colaboradores, resolvendo travamentos e BitLocker na hora."
         },
         {
-          "step": "03",
           "icon": "lucide:network",
-          "title": "Infra Local & Redes",
-          "body": "Troca e crimpagem de cabos, testes de pontos de rede, checagem física de switches e antenas Wi-Fi junto ao NOC, e acompanhamento de fornecedores terceiros na planta (reconhecimento facial, impressoras)."
+          "title": "Infra Local, Redes & Terceiros",
+          "body": "Cabos RJ45, pontos de rede, checagem física de switches e antenas Wi-Fi com o NOC, além de acompanhar terceiros na planta (facial, impressoras)."
         },
         {
-          "step": "04",
-          "icon": "lucide:zap",
-          "title": "Fila ServiceNow & Agilidade",
-          "body": "Gestão ativa de incidentes e requisições priorizando sempre o que pode parar a operação — usando também automações próprias para agilizar registros, consultas de POPs e alinhamentos."
+          "icon": "lucide:users",
+          "title": "Parceria com Todas as Áreas",
+          "body": "Converso todo dia com Logística, Produção/PCM, RH, Segurança, Qualidade e nossos times de TI (N1, Redes/NOC, Infra N3, Ativos e Acessos)."
         }
       ],
-      "notes": "Meu dia a dia tem 4 frentes principais: 1) Chão de fábrica e CD (coletores em lote, impressoras Zebra, leitores de linha, ponto e TVs Progic); 2) Notebooks, desktops e onboardings com Intune, Office 365 e SAP; 3) Cabos, pontos de rede, switches/Wi-Fi com o NOC e acompanhamento de terceiros; 4) Gestão de fila e SLA no ServiceNow priorizando o que pode parar a operação, com apoio de automações próprias."
+      "bottomStrip": "Compromisso Field Support: Dailies diárias • SLAs em dia no ServiceNow • Padrão POFs/POPs • Prioridade zero se a linha ou doca parar!",
+      "notes": "Aqui na Bauducco sou pau pra toda obra mesmo! Minha base é o CD Itapeva, mas cubro presencialmente CD Itapeva, CD Extrema e Fábrica Extrema, além de apoio remoto MG. Cuido de coletores em lote, Zebras, onboardings com Intune e SAP, cabos e switches com o NOC, e converso todo dia com praticamente todas as áreas do negócio e de TI."
     },
-    "connections": {
-      "navTitle": "Parcerias & Áreas",
-      "eyebrow": "04 • PONTE ENTRE PESSOAS E SETORES",
-      "title": "Com quais áreas eu",
-      "highlight": "mais converso",
-      "subtitle": "Por ser o ponto focal local em 3 unidades, tenho o privilégio de conversar todos os dias com praticamente a empresa inteira.",
-      "business": {
-        "badge": "Áreas de Negócio & Operação",
-        "title": "Quem vive a fábrica, o CD e o escritório",
-        "items": [
-          {
-            "name": "Logística, Expedição & Portaria",
-            "detail": "Fluxo de docas, coletores, etiquetas e liberações críticas."
-          },
-          {
-            "name": "Produção & Manutenção (PCM)",
-            "detail": "Estações de linha, leitores de embalagem e continuidade fabril."
-          },
-          {
-            "name": "RH & Segurança do Trabalho",
-            "detail": "Onboardings de novos talentos, relógios de ponto e acessos físicos."
-          },
-          {
-            "name": "Qualidade & Comunicação Interna",
-            "detail": "Apoio às rotinas da planta e TVs corporativas (Progic)."
-          }
-        ]
-      },
-      "tech": {
-        "badge": "Times Parceiros de TI",
-        "title": "Atuação integrada de ponta a ponta",
-        "items": [
-          {
-            "name": "Redes / NOC & Infraestrutura N3",
-            "detail": "Atuação conjunta em switches, links, Wi-Fi e infraestrutura crítica."
-          },
-          {
-            "name": "Gestão de Ativos",
-            "detail": "Controle de estoque de máquinas, periféricos e kits de boas-vindas."
-          },
-          {
-            "name": "Service Desk N1 & Telefonia Móvel",
-            "detail": "Transbordo ágil de chamados presenciais e dispositivos corporativos."
-          },
-          {
-            "name": "Acessos & Aplicações (SAP)",
-            "detail": "Garantia de que o colaborador consiga trabalhar do início ao fim."
-          }
-        ]
-      },
-      "notes": "Por ser ponto focal em 3 unidades, converso com quase toda a Bauducco! No Negócio: Logística/Expedição/Portaria, Produção e PCM, RH e Segurança do Trabalho, Qualidade e Comunicação Interna. Em TI: Redes/NOC, Infra N3, Gestão de Ativos, Service Desk N1, Telefonia Móvel e Acessos/SAP."
-    },
-    "workStyle": {
-      "navTitle": "Meu Jeito de Somar",
-      "eyebrow": "05 • MEUS PILARES NA OPERAÇÃO",
-      "title": "Como gosto de",
-      "highlight": "trabalhar com o time",
-      "subtitle": "Quatro princípios simples que guiam cada atendimento meu nas unidades.",
-      "values": [
+    "aiAndFuture": {
+      "navTitle": "IA & Automação",
+      "pill": "05 • TECNOLOGIA QUE IMPULSIONA • MEU DIFERENCIAL",
+      "title": "Como uso IA e automação",
+      "highlight": "para multiplicar meu fluxo",
+      "subtitle": "Aquela filosofia de 'automatizar tudo que é repetitivo para fazer com mais precisão e menos esforço' aplicada direto no meu dia a dia!",
+      "avatarAlt": "Ilustração 3D do Jônatas trabalhando com Inteligência Artificial, automações e suporte em campo na Bauducco",
+      "aiCards": [
         {
-          "icon": "lucide:shield-alert",
-          "title": "Operação Não Pode Parar",
-          "body": "Senso de urgência real: se uma linha de embalagem ou doca de expedição travou, essa é a prioridade zero."
-        },
-        {
-          "icon": "lucide:footprints",
-          "title": "Presença no Local",
-          "body": "Ir até onde o colega está, entender a dor de quem opera na ponta e resolver olho no olho."
-        },
-        {
-          "icon": "lucide:message-circle",
-          "title": "Zero 'Tecniquês'",
-          "body": "Falar de forma simples, clara e humana com qualquer área — da portaria à liderança."
+          "icon": "lucide:workflow",
+          "title": "Automações no Meu Fluxo na Bauducco",
+          "body": "Criei automações e scripts próprios para agilizar registros e triagem no ServiceNow, consultar POFs/POPs em segundos e organizar alinhamentos com a gestão — ganhando tempo valioso para atender melhor na ponta!"
         },
         {
           "icon": "lucide:sparkles",
-          "title": "Organização & Escala",
-          "body": "Seguir os POPs com rigor e usar automações inteligentes para ganhar velocidade sem perder qualidade."
+          "title": "Bagagem Real em Projetos de IA",
+          "body": "Construo agentes inteligentes com RAG, LLMs, Function Calling, busca semântica e dashboards preditivos em Big Data que identificam gargalos e geram resultado financeiro real."
+        },
+        {
+          "icon": "lucide:rocket",
+          "title": "Meus Sonhos & Visão de Futuro",
+          "body": "Enquanto entrego meu melhor aqui na Bauducco, sigo firme na Engenharia da Computação planejando uma Pós em Inteligência Artificial e construindo minha trajetória como Engenheiro de Software global, buscando liberdade geográfica e financeira."
         }
       ],
-      "notes": "Meu compromisso diário se resume em 4 atitudes: priorizar sempre o que pode parar a operação, estar presente no chão de fábrica e CD, conversar de forma simples sem termos difíceis, e manter organização nos processos para atender todo mundo rápido e bem."
+      "portfolioCallout": {
+        "badge": "Quer ver na prática?",
+        "text": "Construí meu próprio site/portfólio Full-Stack (onde esta apresentação está rodando agora!). Ele está sempre evoluindo com novos projetos de IA — fiquem super à vontade para explorar!",
+        "cta": "Abrir Meu Portfólio"
+      },
+      "notes": "Uma coisa que amo trazer pro trabalho é Inteligência Artificial e automação! Já criei automações próprias para acelerar meu fluxo no ServiceNow, consultar POPs e ganhar escala cuidando das 3 unidades. Inclusive, esta própria apresentação está rodando dentro do meu site Full-Stack! Meu sonho de longo prazo é terminar Engenharia da Computação, fazer Pós em IA e conquistar liberdade geográfica e financeira trabalhando com software global, enquanto dou o meu melhor todos os dias aqui com vocês!"
     },
     "closing": {
-      "navTitle": "Obrigado!",
-      "eyebrow": "FIM DA APRESENTAÇÃO • CONTE COMIGO!",
+      "navTitle": "Vamos Conectar!",
+      "pill": "06 • JUNTOS A GENTE FAZ • VAMOS NOS CONECTAR!",
       "title": "Muito obrigado, pessoal!",
-      "subtitle": "É um orgulho enorme fazer parte do dia a dia da Bauducco aqui no Sul de Minas. Precisando no CD Itapeva, CD Extrema ou Fábrica Extrema, podem contar sempre comigo — e bora tomar um café!",
-      "signatureRole": "Field Support N2 (IO-Field-Support) • CD Itapeva | CD Extrema | Fábrica Extrema",
-      "ctaRestart": "Recomeçar Slides",
+      "subtitle": "Foi uma alegria compartilhar minha história de coração aberto com vocês. Me adicionem no LinkedIn, deem uma olhada nos meus projetos de IA e contem sempre comigo no CD Itapeva, CD Extrema e Fábrica Extrema!",
+      "signatureRole": "Jônatas Nascimento (Jhon) • Field Support TI & Full-Stack / AI Developer",
+      "contacts": [
+        {
+          "icon": "lucide:linkedin",
+          "label": "LinkedIn",
+          "handle": "/in/jonatasndossantos",
+          "href": "https://linkedin.com/in/jonatasndossantos",
+          "cta": "Vamos nos conectar!"
+        },
+        {
+          "icon": "lucide:globe",
+          "label": "Meu Site & Portfólio IA",
+          "handle": "jonatasndossantos.com",
+          "href": "/",
+          "cta": "Ver projetos e IA"
+        },
+        {
+          "icon": "lucide:github",
+          "label": "GitHub",
+          "handle": "github.com/jonatasndossantos",
+          "href": "https://github.com/jonatasndossantos",
+          "cta": "Meus códigos e automações"
+        },
+        {
+          "icon": "lucide:mail",
+          "label": "E-mail",
+          "handle": "jonatasndossantos@gmail.com",
+          "href": "mailto:jonatasndossantos@gmail.com",
+          "cta": "Mandar uma mensagem"
+        }
+      ],
+      "ctaRestart": "Voltar ao 1º Slide",
       "ctaGrid": "Ver Todos os Slides",
-      "notes": "Muito obrigado pela escuta, pessoal! Contem comigo no dia a dia lá no CD Itapeva, no CD Extrema e na Fábrica Extrema. Estou sempre à disposição para somar!"
+      "notes": "Muito obrigado mesmo, pessoal! Deixei aí na tela meu LinkedIn, meu site com os projetos de IA, meu GitHub e meu e-mail — me adicionem lá pra gente se conectar! Contem comigo pro que der e vier aqui nas 3 unidades, e quem quiser dividir um Choco Biscuit com café, tô sempre dentro!"
     }
   }
 }
