@@ -6,6 +6,6 @@
 **Learning:** Initializing Vanilla JS on `document.addEventListener("astro:page-load")` is necessary for ViewTransitions, but it can cause double-binding (e.g. duplicate form submissions) if the script executes twice (initial load + navigation). Conversely, if ViewTransitions are disabled, it might never fire on initial load unless explicitly called.
 **Action:** Always add a guard attribute (e.g., `data-listener="true"`) to prevent double-binding when initializing elements within `astro:page-load` listeners.
 
-## 2024-10-02 - Managing ARIA states on custom styled elements
-**Learning:** When using custom class-toggled lists, tabs, or filter buttons (especially without native HTML `<input type="radio">` or `<select>`), screen readers rely on ARIA attributes to understand the state.
-**Action:** Always add `aria-current="true"` (for navigation/lists) or `aria-pressed="true"/"false"` (for toggle buttons and tabs), and explicitly update these states via JavaScript when updating the visual active CSS classes.
+## 2024-10-03 - Managing ARIA states on custom UI toggles
+**Learning:** When building custom UI toggles (e.g., class-toggled lists, tabs, or filter buttons) in DaisyUI/Tailwind without native HTML inputs, developers often forget to manage screen reader states. Relying solely on visual classes (like `.btn-primary` or `.active-tab`) leaves screen readers blind to the active selection.
+**Action:** Always explicitly manage `aria-pressed="true/false"` (for toggle buttons/tabs) or `aria-current="true"` (for navigation/lists) via JavaScript (or statically, if server-rendered) to ensure screen reader accessibility.
