@@ -2,8 +2,6 @@
 import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Layout from "@layouts/Layout.astro";
-import ThemeToggle from "@components/ui/ThemeToggle.astro";
-import LanguageToggle from "@components/layout/LanguageToggle.astro";
 import { getTranslations, useTranslatedPath } from "@i18n";
 
 import avatar3dImg from "../../../assets/bauducco/jhon-3d-avatar.jpg";
@@ -204,122 +202,19 @@ const formatSlideOf = (current: number) =>
         data-single-label={deck.toolbar.singleView}
         data-fullscreen-label={deck.toolbar.fullscreen}
         data-exit-fullscreen-label={deck.toolbar.exitFullscreen}
-        class="min-h-dvh bg-base-300 text-base-content flex flex-col justify-between relative overflow-x-hidden selection:bg-primary selection:text-primary-content"
+        class="min-h-dvh bg-base-300 text-base-content flex flex-col justify-center relative overflow-x-hidden selection:bg-primary selection:text-primary-content"
     >
         <!-- Screen Reader Live Slide Announcer -->
         <div id="slide-announcer" class="sr-only" aria-live="polite" aria-atomic="true">
             {formatSlideOf(1)} — {slideMeta[0].title}
         </div>
 
-        <!-- Top Presentation Control Bar (Deep Chocolate Espresso) -->
-        <header
-            class="print:hidden relative z-30 w-full bg-neutral text-neutral-content border-b-2 border-secondary px-4 sm:px-6 lg:px-10 py-2.5 shadow-md"
-        >
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-                <!-- Left: Portfolio Link + Brand Badge -->
-                <div class="flex items-center gap-2.5">
-                    <a
-                        href={translatePath("/")}
-                        class="btn btn-sm bg-secondary text-secondary-content border-none hover:bg-primary hover:text-primary-content gap-1.5 rounded-full cursor-pointer font-bold"
-                    >
-                        <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
-                        <span class="hidden sm:inline text-xs">{deck.toolbar.backPortfolio}</span>
-                        <span class="sr-only sm:hidden">{deck.toolbar.backPortfolio}</span>
-                    </a>
-
-                    <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary text-primary-content shadow-xs">
-                        <Icon name="lucide:heart" class="size-3.5 text-accent fill-current" aria-hidden="true" />
-                        <span class="text-xs font-extrabold tracking-wider uppercase">
-                            {deck.toolbar.deckBadge}
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Center: Progress Indicator -->
-                <div class="hidden md:flex items-center gap-3 min-w-52">
-                    <span id="deck-counter-text" class="text-xs font-extrabold tracking-wider uppercase text-accent whitespace-nowrap">
-                        {formatSlideOf(1)}
-                    </span>
-                    <div class="w-32 h-2.5 rounded-full bg-secondary overflow-hidden p-0.5" aria-hidden="true">
-                        <div
-                            id="deck-progress-bar"
-                            class="h-full bg-accent transition-all duration-300 motion-reduce:transition-none rounded-full"
-                            style={`width: ${(1 / totalSlides) * 100}%`}
-                        ></div>
-                    </div>
-                </div>
-
-                <!-- Right: Deck Mode Actions -->
-                <div class="flex items-center gap-2">
-                    <button
-                        id="btn-toggle-notes"
-                        type="button"
-                        aria-pressed="false"
-                        aria-label={deck.toolbar.notesToggle}
-                        title={`${deck.toolbar.notesToggle} (N)`}
-                        class="btn btn-sm bg-secondary text-secondary-content border-none hover:bg-primary hover:text-primary-content gap-1.5 rounded-full cursor-pointer font-bold"
-                    >
-                        <Icon name="lucide:mic" class="size-4" aria-hidden="true" />
-                        <span class="hidden lg:inline text-xs">
-                            {deck.toolbar.notesToggle}
-                        </span>
-                    </button>
-
-                    <button
-                        id="btn-toggle-grid"
-                        type="button"
-                        aria-pressed="false"
-                        aria-label={deck.toolbar.gridToggle}
-                        title={`${deck.toolbar.gridToggle} (G)`}
-                        class="btn btn-sm bg-secondary text-secondary-content border-none hover:bg-primary hover:text-primary-content gap-1.5 rounded-full cursor-pointer font-bold"
-                    >
-                        <Icon name="lucide:layout-grid" class="size-4" aria-hidden="true" />
-                        <span id="btn-toggle-grid-text" class="hidden xl:inline text-xs">
-                            {deck.toolbar.gridToggle}
-                        </span>
-                    </button>
-
-                    <button
-                        id="btn-print-deck"
-                        type="button"
-                        aria-label={deck.toolbar.print}
-                        title={deck.toolbar.print}
-                        class="btn btn-sm bg-secondary text-secondary-content border-none hover:bg-primary hover:text-primary-content gap-1.5 rounded-full cursor-pointer hidden sm:inline-flex font-bold"
-                    >
-                        <Icon name="lucide:printer" class="size-4" aria-hidden="true" />
-                        <span class="hidden 2xl:inline text-xs">{deck.toolbar.print}</span>
-                    </button>
-
-                    <button
-                        id="btn-fullscreen-deck"
-                        type="button"
-                        aria-pressed="false"
-                        aria-label={deck.toolbar.fullscreen}
-                        title={`${deck.toolbar.fullscreen} (F)`}
-                        class="btn btn-sm bg-accent text-accent-content border-none hover:bg-primary hover:text-primary-content gap-1.5 rounded-full font-extrabold cursor-pointer shadow-xs"
-                    >
-                        <Icon name="lucide:maximize-2" class="size-4" aria-hidden="true" />
-                        <span id="btn-fullscreen-text" class="hidden sm:inline text-xs">
-                            {deck.toolbar.fullscreen}
-                        </span>
-                    </button>
-
-                    <div class="text-base-content">
-                        <ThemeToggle locale={lang} dropdownPlacement="dropdown-end dropdown-bottom" />
-                    </div>
-                    <div class="text-base-content">
-                        <LanguageToggle currentLocale={lang} dropdownPlacement="dropdown-end dropdown-bottom" />
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Slide Stage -->
+        <!-- Main Slide Stage (This exact element enters Fullscreen!) -->
         <section
             id="slides-viewport"
             aria-roledescription="carousel"
             aria-label={deck.meta.title}
-            class="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-3 sm:px-6 lg:px-10 py-4 gap-4 print:p-0 print:block"
+            class="relative z-10 flex-1 flex flex-col items-center justify-center w-full min-h-dvh px-3 sm:px-6 lg:px-8 py-3 sm:py-5 gap-3 print:p-0 print:block"
         >
             <div
                 id="slides-container"
@@ -335,7 +230,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`1 / ${totalSlides}: ${deck.slides.cover.navTitle}`}
-                    class="ppt-slide bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <!-- Signature Bauducco Red Corner Monogram -->
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
@@ -453,7 +348,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`2 / ${totalSlides}: ${deck.slides.family.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -536,7 +431,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`3 / ${totalSlides}: ${deck.slides.faithAndDog.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -623,7 +518,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`4 / ${totalSlides}: ${deck.slides.trail.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -755,7 +650,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`5 / ${totalSlides}: ${deck.slides.bauduccoRole.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -820,7 +715,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`6 / ${totalSlides}: ${deck.slides.aiAndFuture.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -911,7 +806,7 @@ const formatSlideOf = (current: number) =>
                     role="group"
                     aria-roledescription="slide"
                     aria-label={`7 / ${totalSlides}: ${deck.slides.closing.navTitle}`}
-                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[560px] lg:min-h-[620px]"
+                    class="ppt-slide hidden bg-base-100 border-2 border-neutral/20 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[520px] lg:min-h-[575px]"
                 >
                     <div aria-hidden="true" class="absolute top-5 right-6 z-20 select-none">
                         <span class="font-serif italic font-black text-3xl sm:text-4xl text-primary tracking-tighter">
@@ -1038,7 +933,7 @@ const formatSlideOf = (current: number) =>
                 </article>
             </div>
 
-            <!-- Retractable Speaker Notes Panel (Toggled via 'N' or Toolbar Button) -->
+            <!-- Retractable Speaker Notes Panel (Toggled via 'N' or Floating Control) -->
             <aside
                 id="speaker-notes-panel"
                 aria-live="polite"
@@ -1052,74 +947,153 @@ const formatSlideOf = (current: number) =>
                     {slideMeta[0].notes}
                 </p>
             </aside>
-        </section>
 
-        <!-- Bottom PowerPoint Navigation Dock (Deep Chocolate Espresso) -->
-        <footer
-            id="deck-footer-controls"
-            class="print:hidden relative z-30 w-full bg-neutral text-neutral-content border-t-2 border-secondary px-4 sm:px-6 lg:px-10 py-2.5"
-        >
-            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center justify-between sm:justify-center gap-2.5 w-full sm:w-auto">
-                    <button
-                        id="btn-prev-slide"
-                        type="button"
-                        disabled
-                        class="btn btn-sm bg-secondary text-secondary-content hover:bg-primary hover:text-primary-content border-none rounded-full gap-1 font-extrabold cursor-pointer disabled:opacity-40 px-4"
-                    >
-                        <Icon name="lucide:chevron-left" class="size-4" aria-hidden="true" />
-                        <span>{deck.toolbar.prev}</span>
-                    </button>
+            <!-- Discreet PowerPoint Presenter Corner Pill (Auto-fades & stays inside Fullscreen!) -->
+            <div
+                id="deck-floating-controls"
+                class="print:hidden fixed bottom-3 right-3 z-50 flex items-center gap-1 px-2 py-1.5 rounded-full bg-neutral/85 backdrop-blur-md text-neutral-content border border-accent/25 shadow-xl opacity-50 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200"
+            >
+                <a
+                    href={translatePath("/")}
+                    aria-label={deck.toolbar.backPortfolio}
+                    title={deck.toolbar.backPortfolio}
+                    class="btn btn-xs btn-circle btn-ghost text-neutral-content hover:bg-secondary hover:text-secondary-content cursor-pointer"
+                >
+                    <Icon name="lucide:arrow-left" class="size-3.5" aria-hidden="true" />
+                </a>
 
-                    <nav
-                        aria-label={deck.toolbar.slidesNavLabel}
-                        class="flex items-center gap-1.5 px-1 overflow-x-auto max-w-[55vw] sm:max-w-none"
-                    >
-                        {slideMeta.map((sMeta, idx) => (
-                            <button
-                                type="button"
-                                data-slide-dot={idx}
-                                aria-label={deck.toolbar.goToSlide
-                                    .replace(":num", String(idx + 1))
-                                    .replace(":title", sMeta.title)}
-                                title={`${idx + 1}. ${sMeta.title}`}
-                                aria-current={idx === 0 ? "step" : undefined}
-                                class:list={[
-                                    "h-8 min-w-8 px-2.5 rounded-full text-xs font-black transition-all duration-200 motion-reduce:transition-none cursor-pointer",
-                                    idx === 0
-                                        ? "bg-primary text-primary-content shadow-sm"
-                                        : "bg-secondary text-secondary-content hover:bg-accent hover:text-accent-content",
-                                ]}
-                            >
-                                {idx + 1}
-                            </button>
-                        ))}
-                    </nav>
+                <div class="w-px h-4 bg-neutral-content/20 mx-0.5" aria-hidden="true"></div>
 
-                    <button
-                        id="btn-next-slide"
-                        type="button"
-                        class="btn btn-sm bg-primary text-primary-content hover:bg-accent hover:text-accent-content border-none rounded-full gap-1 font-extrabold cursor-pointer shadow-sm px-4"
-                    >
-                        <span>{deck.toolbar.next}</span>
-                        <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
-                    </button>
-                </div>
+                <button
+                    id="btn-prev-slide"
+                    type="button"
+                    disabled
+                    aria-label={deck.toolbar.prev}
+                    title={`${deck.toolbar.prev} (←)`}
+                    class="btn btn-xs btn-circle btn-ghost text-neutral-content hover:bg-primary hover:text-primary-content cursor-pointer disabled:opacity-30"
+                >
+                    <Icon name="lucide:chevron-left" class="size-4" aria-hidden="true" />
+                </button>
 
-                <p class="hidden lg:block text-xs font-semibold text-neutral-content/80">
-                    {deck.toolbar.keyboardHint}
-                </p>
+                <span
+                    id="deck-counter-text"
+                    class="px-2 text-[11px] font-black tracking-wider text-accent select-none whitespace-nowrap"
+                >
+                    1 / {totalSlides}
+                </span>
+
+                <button
+                    id="btn-next-slide"
+                    type="button"
+                    aria-label={deck.toolbar.next}
+                    title={`${deck.toolbar.next} (→)`}
+                    class="btn btn-xs btn-circle bg-primary text-primary-content border-none hover:bg-accent hover:text-accent-content cursor-pointer"
+                >
+                    <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
+                </button>
+
+                <div class="w-px h-4 bg-neutral-content/20 mx-0.5" aria-hidden="true"></div>
+
+                <button
+                    id="btn-toggle-notes"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label={deck.toolbar.notesToggle}
+                    title={`${deck.toolbar.notesToggle} (N)`}
+                    class="btn btn-xs btn-circle btn-ghost text-neutral-content hover:bg-secondary hover:text-secondary-content cursor-pointer"
+                >
+                    <Icon name="lucide:mic" class="size-3.5" aria-hidden="true" />
+                </button>
+
+                <button
+                    id="btn-toggle-grid"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label={deck.toolbar.gridToggle}
+                    title={`${deck.toolbar.gridToggle} (G)`}
+                    class="btn btn-xs btn-circle btn-ghost text-neutral-content hover:bg-secondary hover:text-secondary-content cursor-pointer"
+                >
+                    <Icon name="lucide:layout-grid" class="size-3.5" aria-hidden="true" />
+                </button>
+
+                <button
+                    id="btn-print-deck"
+                    type="button"
+                    aria-label={deck.toolbar.print}
+                    title={deck.toolbar.print}
+                    class="btn btn-xs btn-circle btn-ghost text-neutral-content hover:bg-secondary hover:text-secondary-content cursor-pointer hidden sm:inline-flex"
+                >
+                    <Icon name="lucide:printer" class="size-3.5" aria-hidden="true" />
+                </button>
+
+                <button
+                    id="btn-fullscreen-deck"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label={deck.toolbar.fullscreen}
+                    title={`${deck.toolbar.fullscreen} (F)`}
+                    class="btn btn-xs rounded-full bg-accent text-accent-content border-none hover:bg-primary hover:text-primary-content font-extrabold gap-1 px-2.5 cursor-pointer"
+                >
+                    <Icon id="icon-fullscreen-enter" name="lucide:maximize-2" class="size-3.5" aria-hidden="true" />
+                    <Icon id="icon-fullscreen-exit" name="lucide:minimize-2" class="size-3.5 hidden" aria-hidden="true" />
+                    <span id="btn-fullscreen-text" class="text-[11px] hidden sm:inline">
+                        {deck.toolbar.fullscreen}
+                    </span>
+                </button>
             </div>
-        </footer>
+        </section>
     </div>
 </Layout>
 
 <style>
+    /* True Edge-to-Edge PowerPoint Fullscreen Focus */
+    #slides-viewport:fullscreen {
+        background-color: var(--color-base-100);
+        padding: 0 !important;
+        width: 100vw;
+        height: 100vh;
+        overflow-y: auto;
+        justify-content: center;
+    }
+
+    #slides-viewport:fullscreen #slides-container:not(.is-grid-view) {
+        max-width: none !important;
+        width: 100vw;
+        min-height: 100vh;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+    }
+
+    #slides-viewport:fullscreen #slides-container:not(.is-grid-view) .ppt-slide {
+        width: 100vw;
+        min-height: 100vh !important;
+        border-radius: 0 !important;
+        border-width: 0 !important;
+        box-shadow: none !important;
+        padding: 1rem 2.5rem;
+    }
+
+    /* Auto-hide corner pill completely in Fullscreen until hovered */
+    #slides-viewport:fullscreen #deck-floating-controls {
+        opacity: 0.12;
+    }
+
+    #slides-viewport:fullscreen #deck-floating-controls:hover,
+    #slides-viewport:fullscreen #deck-floating-controls:focus-within {
+        opacity: 1;
+    }
+
+    #slides-viewport:fullscreen #slides-container.is-grid-view {
+        padding: 2rem;
+    }
+
     /* Grid Sorter Mode */
     #slides-container.is-grid-view {
         display: grid;
         grid-template-columns: repeat(1, minmax(0, 1fr));
         gap: 1.5rem;
+        padding-bottom: 3.5rem;
     }
 
     @media (min-width: 1024px) {
@@ -1171,25 +1145,24 @@ const formatSlideOf = (current: number) =>
         if (!root || root.hasAttribute("data-deck-initialized")) return;
         root.setAttribute("data-deck-initialized", "true");
 
+        const viewport = document.getElementById("slides-viewport");
         const container = document.getElementById("slides-container");
         const slides = Array.from(document.querySelectorAll<HTMLElement>(".ppt-slide"));
-        const dots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-slide-dot]"));
         const prevBtn = document.getElementById("btn-prev-slide") as HTMLButtonElement | null;
         const nextBtn = document.getElementById("btn-next-slide") as HTMLButtonElement | null;
         const counterText = document.getElementById("deck-counter-text");
-        const progressBar = document.getElementById("deck-progress-bar");
         const announcer = document.getElementById("slide-announcer");
         const notesBtn = document.getElementById("btn-toggle-notes");
         const notesPanel = document.getElementById("speaker-notes-panel");
         const notesBody = document.getElementById("speaker-notes-body");
         const gridBtn = document.getElementById("btn-toggle-grid");
-        const gridBtnText = document.getElementById("btn-toggle-grid-text");
         const printBtn = document.getElementById("btn-print-deck");
         const fullscreenBtn = document.getElementById("btn-fullscreen-deck");
         const fullscreenText = document.getElementById("btn-fullscreen-text");
-        const footerControls = document.getElementById("deck-footer-controls");
+        const iconEnterFull = document.getElementById("icon-fullscreen-enter");
+        const iconExitFull = document.getElementById("icon-fullscreen-exit");
 
-        if (!container || !slides.length) return;
+        if (!viewport || !container || !slides.length) return;
 
         const total = slides.length;
         const slideTemplate = root.dataset.slideTemplate || "Slide :current / :total";
@@ -1225,31 +1198,15 @@ const formatSlideOf = (current: number) =>
                 }
             });
 
-            dots.forEach((dot, idx) => {
-                const isActive = idx === currentIndex;
-                dot.classList.toggle("bg-primary", isActive);
-                dot.classList.toggle("text-primary-content", isActive);
-                dot.classList.toggle("shadow-sm", isActive);
-                dot.classList.toggle("bg-secondary", !isActive);
-                dot.classList.toggle("text-secondary-content", !isActive);
-                if (isActive) {
-                    dot.setAttribute("aria-current", "step");
-                } else {
-                    dot.removeAttribute("aria-current");
-                }
-            });
-
             if (prevBtn) prevBtn.disabled = isGridView || currentIndex === 0;
             if (nextBtn) nextBtn.disabled = isGridView || currentIndex === total - 1;
-            if (footerControls) footerControls.classList.toggle("opacity-60", isGridView);
 
             const formattedCount = slideTemplate
                 .replace(":current", String(currentIndex + 1))
                 .replace(":total", String(total));
 
-            if (counterText) counterText.textContent = formattedCount;
-            if (progressBar) {
-                progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+            if (counterText) {
+                counterText.textContent = `${currentIndex + 1} / ${total}`;
             }
 
             const activeSlide = slides[currentIndex];
@@ -1275,6 +1232,7 @@ const formatSlideOf = (current: number) =>
             } else {
                 updateDeckUI(true);
             }
+            viewport?.scrollTo({ top: 0 });
             window.scrollTo({ top: 0 });
         }
 
@@ -1284,9 +1242,8 @@ const formatSlideOf = (current: number) =>
             if (gridBtn) {
                 gridBtn.setAttribute("aria-pressed", String(isGridView));
                 gridBtn.setAttribute("aria-label", isGridView ? singleLabel : gridLabel);
-            }
-            if (gridBtnText) {
-                gridBtnText.textContent = isGridView ? singleLabel : gridLabel;
+                gridBtn.classList.toggle("bg-primary", isGridView);
+                gridBtn.classList.toggle("text-primary-content", isGridView);
             }
             updateDeckUI(false);
         }
@@ -1298,21 +1255,12 @@ const formatSlideOf = (current: number) =>
                 notesBtn.setAttribute("aria-pressed", String(isNotesOpen));
                 notesBtn.classList.toggle("bg-primary", isNotesOpen);
                 notesBtn.classList.toggle("text-primary-content", isNotesOpen);
-                notesBtn.classList.toggle("bg-secondary", !isNotesOpen);
-                notesBtn.classList.toggle("text-secondary-content", !isNotesOpen);
             }
         }
 
         prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
         nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
         notesBtn?.addEventListener("click", () => setNotesMode(!isNotesOpen));
-
-        dots.forEach((dot) => {
-            dot.addEventListener("click", () => {
-                const idx = Number(dot.dataset.slideDot || 0);
-                goToSlide(idx);
-            });
-        });
 
         document.querySelectorAll("[data-deck-next]").forEach((btn) => {
             btn.addEventListener("click", (e) => {
@@ -1346,10 +1294,12 @@ const formatSlideOf = (current: number) =>
         gridBtn?.addEventListener("click", () => setGridMode(!isGridView));
         printBtn?.addEventListener("click", () => window.print());
 
+        // Focus Fullscreen strictly on the Slide Stage (#slides-viewport)!
         fullscreenBtn?.addEventListener("click", async () => {
             try {
                 if (!document.fullscreenElement) {
-                    await document.documentElement.requestFullscreen();
+                    if (isGridView) setGridMode(false);
+                    await viewport.requestFullscreen();
                 } else {
                     await document.exitFullscreen();
                 }
@@ -1362,6 +1312,8 @@ const formatSlideOf = (current: number) =>
             const isFull = Boolean(document.fullscreenElement);
             fullscreenBtn?.setAttribute("aria-pressed", String(isFull));
             fullscreenBtn?.setAttribute("aria-label", isFull ? exitFullscreenLabel : fullscreenLabel);
+            iconEnterFull?.classList.toggle("hidden", isFull);
+            iconExitFull?.classList.toggle("hidden", !isFull);
             if (fullscreenText) {
                 fullscreenText.textContent = isFull ? exitFullscreenLabel : fullscreenLabel;
             }
