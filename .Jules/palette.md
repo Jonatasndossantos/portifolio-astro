@@ -9,3 +9,7 @@
 ## 2024-10-03 - Managing ARIA states on custom UI toggles
 **Learning:** When building custom UI toggles (e.g., class-toggled lists, tabs, or filter buttons) in DaisyUI/Tailwind without native HTML inputs, developers often forget to manage screen reader states. Relying solely on visual classes (like `.btn-primary` or `.active-tab`) leaves screen readers blind to the active selection.
 **Action:** Always explicitly manage `aria-pressed="true/false"` (for toggle buttons/tabs) or `aria-current="true"` (for navigation/lists) via JavaScript (or statically, if server-rendered) to ensure screen reader accessibility.
+
+## 2026-10-03 - Contact Form Loading State & View Transitions
+**Learning:** Guard form submission listeners with `data-form-listener="true"` and expose `aria-busy` during async network submission so screen readers announce flight states properly.
+**Action:** Combine `aria-live="polite"` and `aria-busy="true"/"false"` with a visible loading spinner on async form buttons.

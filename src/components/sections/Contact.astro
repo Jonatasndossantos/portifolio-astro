@@ -203,6 +203,7 @@ const __ = await useTranslator(lang);
                     type="submit"
                     class="btn btn-primary w-full tracking-widest uppercase group"
                     aria-live="polite"
+                    aria-busy="false"
                 >
                     <span id="submit-text">{__("Send Message")}</span>
                     <span id="submit-spinner" class="loading loading-spinner loading-sm hidden" aria-hidden="true"></span>
@@ -275,7 +276,7 @@ const __ = await useTranslator(lang);
                 errorAlert!.classList.add("flex");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.removeAttribute("aria-busy");
+                submitBtn.setAttribute("aria-busy", "false");
                 submitSpinner?.classList.add("hidden");
                 submitIcon?.classList.remove("hidden");
                 submitIcon?.classList.add("inline-flex");
@@ -291,4 +292,5 @@ const __ = await useTranslator(lang);
     }
 
     document.addEventListener("astro:page-load", setupContactForm);
+    setupContactForm();
 </script>
