@@ -1,0 +1,183 @@
+{
+  "meta": {
+    "title": "Personal Presentation — Jônatas at Bauducco",
+    "description": "Personal slide deck of Jônatas Nascimento (Jhon) — who I am, my personal story, and my day-to-day at Bauducco."
+  },
+  "toolbar": {
+    "deckBadge": "Personal Presentation • Bauducco",
+    "slideOf": "Slide :current of :total",
+    "prev": "Previous",
+    "next": "Next",
+    "start": "Start Presentation",
+    "restart": "Back to Start",
+    "gridToggle": "Slide Grid",
+    "singleView": "Slide Mode",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "print": "Save PDF / Print",
+    "backPortfolio": "Portfolio",
+    "slidesNavLabel": "Slide navigation",
+    "goToSlide": "Go to slide :num: :title",
+    "keyboardHint": "Use ← → arrows or Space to advance • G for grid • F for fullscreen"
+  },
+  "slides": {
+    "cover": {
+      "navTitle": "Welcome",
+      "eyebrow": "WHO I AM • EXTREMA - MG UNIT",
+      "greeting": "Nice to meet you all! I am",
+      "name": "Jônatas Nascimento",
+      "nickname": "Feel free to call me Jhon!",
+      "subtitle": "A warm, informal look into my story, what I enjoy outside of work, and how I contribute every day here at Bauducco.",
+      "chips": [
+        "Extrema • Minas Gerais",
+        "People & Purpose",
+        "Proud to be Bauducco"
+      ],
+      "quote": "I believe the best results happen when we combine dedication, simplicity, and family spirit."
+    },
+    "whoAmI": {
+      "navTitle": "Who I Am",
+      "eyebrow": "01 • MY ROOTS & STORY",
+      "title": "Where I come from and",
+      "highlight": "what shaped me",
+      "subtitle": "Beyond any resume, I am shaped by real-life experiences, my hometown, and the people I have learned from along the way.",
+      "cards": [
+        {
+          "icon": "lucide:map-pin",
+          "tag": "Roots",
+          "title": "From Extrema - MG",
+          "body": "Living in Extrema gives me huge pride in seeing how our city thrives on hard work, hospitality, and continuous growth."
+        },
+        {
+          "icon": "lucide:flame",
+          "tag": "Life School",
+          "title": "Forged in Fast-Paced Operations",
+          "body": "I started my journey in frontline operations at McDonald's. That is where I learned respect for every role, agility under pressure, and true teamwork."
+        },
+        {
+          "icon": "lucide:graduation-cap",
+          "tag": "Lifelong Learner",
+          "title": "Always Studying",
+          "body": "Graduated from SENAC and currently studying at UNIVESP. I am naturally curious and love understanding how things work so I can help make them better."
+        }
+      ],
+      "bannerLabel": "In one sentence",
+      "bannerText": "Easygoing with people, driven by practical challenges, and committed to a positive, collaborative workplace."
+    },
+    "personal": {
+      "navTitle": "Personal Side",
+      "eyebrow": "02 • BEYOND THE BADGE",
+      "title": "A glimpse into my",
+      "highlight": "personal life",
+      "subtitle": "What recharges my energy outside working hours, my personal values, and my Bauducco favorite.",
+      "items": [
+        {
+          "icon": "lucide:heart",
+          "title": "Family & Foundation",
+          "body": "My family and close friends are my anchor. I value honest conversations, good laughs around the table, and being present for the people I care about."
+        },
+        {
+          "icon": "lucide:compass",
+          "title": "Free Time & Hobbies",
+          "body": "Outside of work, I enjoy exploring creative projects, listening to music, learning new subjects, and enjoying quiet moments to recharge."
+        },
+        {
+          "icon": "lucide:sparkles",
+          "title": "My Personality",
+          "body": "Thoughtful and observant at first, a reliable teammate at all times. I love simplifying problems and keeping a positive spirit even on busy days."
+        }
+      ],
+      "favorite": {
+        "badge": "My Bauducco Favorite",
+        "title": "Chocottone & Panettone with Fresh Coffee",
+        "body": "No matter the season: that warm aroma of fresh dough paired with freshly brewed coffee is unbeatable!",
+        "footerTag": "Bauducco Tradition & Family"
+      }
+    },
+    "role": {
+      "navTitle": "At Bauducco",
+      "eyebrow": "03 • MY DAY-TO-DAY HERE",
+      "title": "What I do",
+      "highlight": "at Bauducco",
+      "subtitle": "How I contribute in practice — supporting processes, people, and daily results.",
+      "roleBadge": "Role & Routine • Bauducco",
+      "roleHeadline": "Supporting daily operations with organization, agility, and closeness to the team",
+      "roleSummary": "My daily focus is making life easier for the people around me: tracking workflows, organizing key information, and helping our work run smoothly with clarity and quality.",
+      "pillars": [
+        {
+          "step": "01",
+          "icon": "lucide:clipboard-check",
+          "title": "Daily Follow-Through",
+          "body": "Staying close to day-to-day demands so every step happens on time and with care for details."
+        },
+        {
+          "step": "02",
+          "icon": "lucide:bar-chart-3",
+          "title": "Organization & Clarity",
+          "body": "Structuring information, follow-ups, and routines clearly so the team can make quick, confident decisions."
+        },
+        {
+          "step": "03",
+          "icon": "lucide:handshake",
+          "title": "Bridge Between People",
+          "body": "Collaborating across teams, listening to those on the front line, and helping unblock whatever is needed."
+        }
+      ]
+    },
+    "workStyle": {
+      "navTitle": "How I Work",
+      "eyebrow": "04 • MY TEAM VALUES",
+      "title": "How I like to",
+      "highlight": "build together",
+      "subtitle": "Four everyday attitudes I bring to our team.",
+      "values": [
+        {
+          "icon": "lucide:users",
+          "title": "Genuine Partnership",
+          "body": "Nobody builds anything great alone. I love contributing, sharing what I know, and learning from experienced colleagues."
+        },
+        {
+          "icon": "lucide:wrench",
+          "title": "Hands-On Attitude",
+          "body": "I prefer being close to where the action happens, understanding reality before proposing improvements."
+        },
+        {
+          "icon": "lucide:message-circle",
+          "title": "Simple Communication",
+          "body": "Speaking clearly, respectfully, and directly — never overcomplicating what can be simple for everyone."
+        },
+        {
+          "icon": "lucide:shield-check",
+          "title": "Calm During Peak Seasons",
+          "body": "During high-demand seasons and big milestones, keeping a steady mindset, care, and focus on delivery."
+        }
+      ]
+    },
+    "inspiration": {
+      "navTitle": "Purpose & Future",
+      "eyebrow": "05 • WHAT INSPIRES ME HERE",
+      "title": "Proud to be part of",
+      "highlight": "this story",
+      "leftCard": {
+        "badge": "Why Bauducco?",
+        "title": "A brand present at the table and in the memories of millions of families",
+        "body": "Working at Bauducco carries special meaning: every detail of what we do here reaches millions of homes in moments of togetherness, warmth, and celebration."
+      },
+      "rightTitle": "My next steps here",
+      "goals": [
+        "Keep learning more deeply about our unit's processes and people.",
+        "Contribute practical improvements that make our team's daily routine lighter and smoother.",
+        "Grow alongside Bauducco with consistency, humility, and steady delivery."
+      ]
+    },
+    "closing": {
+      "navTitle": "Thank You!",
+      "eyebrow": "END OF PRESENTATION • LET'S CHAT!",
+      "title": "Thank you so much, everyone!",
+      "subtitle": "It was a pleasure sharing a bit about who I am. You can always count on me day to day — let's grab a coffee and chat anytime!",
+      "signatureRole": "Bauducco Team • Extrema - MG",
+      "ctaRestart": "Restart Slides",
+      "ctaGrid": "View All Slides"
+    }
+  }
+}

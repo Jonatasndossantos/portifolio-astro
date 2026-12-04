@@ -1,0 +1,1196 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Layout from "@layouts/Layout.astro";
+import ThemeToggle from "@components/ui/ThemeToggle.astro";
+import LanguageToggle from "@components/layout/LanguageToggle.astro";
+import { getTranslations, useTranslatedPath } from "@i18n";
+
+interface Props {
+    lang: string;
+}
+
+interface WhoAmICard {
+    icon: string;
+    tag: string;
+    title: string;
+    body: string;
+}
+
+interface PersonalItem {
+    icon: string;
+    title: string;
+    body: string;
+}
+
+interface RolePillar {
+    step: string;
+    icon: string;
+    title: string;
+    body: string;
+}
+
+interface WorkValue {
+    icon: string;
+    title: string;
+    body: string;
+}
+
+interface BauduccoDictionary {
+    meta: {
+        title: string;
+        description: string;
+    };
+    toolbar: {
+        deckBadge: string;
+        slideOf: string;
+        prev: string;
+        next: string;
+        start: string;
+        restart: string;
+        gridToggle: string;
+        singleView: string;
+        fullscreen: string;
+        exitFullscreen: string;
+        print: string;
+        backPortfolio: string;
+        slidesNavLabel: string;
+        goToSlide: string;
+        keyboardHint: string;
+    };
+    slides: {
+        cover: {
+            navTitle: string;
+            eyebrow: string;
+            greeting: string;
+            name: string;
+            nickname: string;
+            subtitle: string;
+            chips: string[];
+            quote: string;
+        };
+        whoAmI: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            cards: WhoAmICard[];
+            bannerLabel: string;
+            bannerText: string;
+        };
+        personal: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            items: PersonalItem[];
+            favorite: {
+                badge: string;
+                title: string;
+                body: string;
+                footerTag: string;
+            };
+        };
+        role: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            roleBadge: string;
+            roleHeadline: string;
+            roleSummary: string;
+            pillars: RolePillar[];
+        };
+        workStyle: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            subtitle: string;
+            values: WorkValue[];
+        };
+        inspiration: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            highlight: string;
+            leftCard: {
+                badge: string;
+                title: string;
+                body: string;
+            };
+            rightTitle: string;
+            goals: string[];
+        };
+        closing: {
+            navTitle: string;
+            eyebrow: string;
+            title: string;
+            subtitle: string;
+            signatureRole: string;
+            ctaRestart: string;
+            ctaGrid: string;
+        };
+    };
+}
+
+const { lang = "pt" } = Astro.props;
+const translatePath = useTranslatedPath(lang);
+const deck = (await getTranslations(lang, "bauducco")) as unknown as BauduccoDictionary;
+
+const slideTitles = [
+    deck.slides.cover.navTitle,
+    deck.slides.whoAmI.navTitle,
+    deck.slides.personal.navTitle,
+    deck.slides.role.navTitle,
+    deck.slides.workStyle.navTitle,
+    deck.slides.inspiration.navTitle,
+    deck.slides.closing.navTitle,
+];
+
+const totalSlides = slideTitles.length;
+const formatSlideOf = (current: number) =>
+    deck.toolbar.slideOf
+        .replace(":current", String(current))
+        .replace(":total", String(totalSlides));
+---
+
+<Layout
+    lang={lang}
+    title={deck.meta.title}
+    description={deck.meta.description}
+    forceTheme="bauducco"
+    hideChrome={true}
+>
+    <div
+        id="bauducco-deck-root"
+        data-slide-template={deck.toolbar.slideOf}
+        data-total-slides={String(totalSlides)}
+        data-grid-label={deck.toolbar.gridToggle}
+        data-single-label={deck.toolbar.singleView}
+        data-fullscreen-label={deck.toolbar.fullscreen}
+        data-exit-fullscreen-label={deck.toolbar.exitFullscreen}
+        class="min-h-dvh bg-base-200 text-base-content flex flex-col justify-between relative overflow-x-hidden selection:bg-primary selection:text-primary-content"
+    >
+        <!-- Decorative Warm Background Accents (Hidden on Print) -->
+        <div
+            aria-hidden="true"
+            class="pointer-events-none fixed inset-0 overflow-hidden print:hidden z-0"
+        >
+            <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-secondary/35 blur-3xl"></div>
+            <div class="absolute -bottom-36 -left-24 w-96 h-96 rounded-full bg-primary/15 blur-3xl"></div>
+        </div>
+
+        <!-- Screen Reader Live Slide Announcer -->
+        <div id="slide-announcer" class="sr-only" aria-live="polite" aria-atomic="true">
+            {formatSlideOf(1)} — {slideTitles[0]}
+        </div>
+
+        <!-- Top Presentation Control Bar -->
+        <header
+            class="print:hidden relative z-30 w-full bg-base-100/90 backdrop-blur-md border-b border-base-300 px-4 sm:px-6 lg:px-10 py-3"
+        >
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <!-- Left: Portfolio Back Link + Brand Deck Emblem -->
+                <div class="flex items-center gap-3">
+                    <a
+                        href={translatePath("/")}
+                        class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer"
+                    >
+                        <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
+                        <span class="hidden sm:inline font-semibold text-xs">{deck.toolbar.backPortfolio}</span>
+                        <span class="sr-only sm:hidden">{deck.toolbar.backPortfolio}</span>
+                    </a>
+
+                    <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-box bg-primary text-primary-content shadow-sm">
+                        <!-- Decorative Wheat Emblem -->
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="size-4 text-secondary shrink-0"
+                        >
+                            <path d="M2 22 16 8" />
+                            <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+                            <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+                            <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+                            <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" />
+                        </svg>
+                        <span class="text-xs font-extrabold tracking-wider uppercase">
+                            {deck.toolbar.deckBadge}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Center: Progress Indicator -->
+                <div class="hidden md:flex items-center gap-3 min-w-52">
+                    <span id="deck-counter-text" class="text-xs font-bold tracking-wider uppercase text-base-content/80 whitespace-nowrap">
+                        {formatSlideOf(1)}
+                    </span>
+                    <div class="w-32 h-2 rounded-full bg-base-300 overflow-hidden" aria-hidden="true">
+                        <div
+                            id="deck-progress-bar"
+                            class="h-full bg-primary transition-all duration-300 motion-reduce:transition-none rounded-full"
+                            style={`width: ${(1 / totalSlides) * 100}%`}
+                        ></div>
+                    </div>
+                </div>
+
+                <!-- Right: Deck Mode Actions + Theme & Language -->
+                <div class="flex items-center gap-2">
+                    <button
+                        id="btn-toggle-grid"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label={deck.toolbar.gridToggle}
+                        title={deck.toolbar.gridToggle}
+                        class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer"
+                    >
+                        <Icon name="lucide:layout-grid" class="size-4" aria-hidden="true" />
+                        <span id="btn-toggle-grid-text" class="hidden lg:inline text-xs font-semibold">
+                            {deck.toolbar.gridToggle}
+                        </span>
+                    </button>
+
+                    <button
+                        id="btn-print-deck"
+                        type="button"
+                        aria-label={deck.toolbar.print}
+                        title={deck.toolbar.print}
+                        class="btn btn-sm btn-ghost gap-1.5 rounded-box border border-base-300 hover:border-primary/40 cursor-pointer hidden sm:inline-flex"
+                    >
+                        <Icon name="lucide:printer" class="size-4" aria-hidden="true" />
+                        <span class="hidden xl:inline text-xs font-semibold">{deck.toolbar.print}</span>
+                    </button>
+
+                    <button
+                        id="btn-fullscreen-deck"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label={deck.toolbar.fullscreen}
+                        title={deck.toolbar.fullscreen}
+                        class="btn btn-sm btn-secondary text-secondary-content gap-1.5 rounded-box font-bold cursor-pointer shadow-sm"
+                    >
+                        <Icon name="lucide:maximize-2" class="size-4" aria-hidden="true" />
+                        <span id="btn-fullscreen-text" class="hidden sm:inline text-xs">
+                            {deck.toolbar.fullscreen}
+                        </span>
+                    </button>
+
+                    <ThemeToggle locale={lang} dropdownPlacement="dropdown-end dropdown-bottom" />
+                    <LanguageToggle currentLocale={lang} dropdownPlacement="dropdown-end dropdown-bottom" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Slide Stage -->
+        <section
+            id="slides-viewport"
+            aria-roledescription="carousel"
+            aria-label={deck.meta.title}
+            class="relative z-10 flex-1 flex items-center justify-center w-full px-3 sm:px-6 lg:px-10 py-4 sm:py-6 print:p-0 print:block"
+        >
+            <div
+                id="slides-container"
+                class="w-full max-w-6xl mx-auto print:max-w-none"
+            >
+                <!-- ========================================================= -->
+                <!-- SLIDE 1: COVER / WELCOME                                  -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="0"
+                    data-slide-title={deck.slides.cover.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`1 / ${totalSlides}: ${deck.slides.cover.navTitle}`}
+                    class="ppt-slide bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <!-- Signature Bauducco Dual Top Ribbon -->
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-2/3 bg-primary"></div>
+                        <div class="w-1/3 bg-secondary"></div>
+                    </div>
+
+                    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-14 items-center">
+                        <!-- Left Intro Column -->
+                        <div class="lg:col-span-7 flex flex-col items-start gap-5">
+                            <span class="badge badge-secondary text-secondary-content font-extrabold tracking-widest uppercase px-4 py-3 text-xs shadow-sm">
+                                {deck.slides.cover.eyebrow}
+                            </span>
+
+                            <div class="space-y-2">
+                                <p class="text-lg sm:text-xl font-semibold text-primary">
+                                    {deck.slides.cover.greeting}
+                                </p>
+                                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-base-content leading-[1.08]">
+                                    {deck.slides.cover.name}
+                                </h1>
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary text-primary-content font-bold text-sm sm:text-base mt-1 shadow-sm">
+                                    <Icon name="lucide:smile" class="size-4 text-secondary" aria-hidden="true" />
+                                    <span>{deck.slides.cover.nickname}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-base sm:text-lg text-base-content/85 leading-relaxed max-w-2xl">
+                                {deck.slides.cover.subtitle}
+                            </p>
+
+                            <!-- Quick Chips -->
+                            <div class="flex flex-wrap gap-2.5 pt-1">
+                                {deck.slides.cover.chips.map((chip) => (
+                                    <span class="px-3.5 py-1.5 rounded-full bg-base-200 border border-base-300 text-xs sm:text-sm font-bold text-base-content">
+                                        {chip}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <!-- Start Slide Button -->
+                            <div class="pt-2 print:hidden">
+                                <button
+                                    type="button"
+                                    data-deck-next
+                                    class="btn btn-primary btn-lg rounded-box font-extrabold gap-2 shadow-lg cursor-pointer transition-colors duration-200"
+                                >
+                                    <span>{deck.toolbar.start}</span>
+                                    <Icon name="lucide:arrow-right" class="size-5" aria-hidden="true" />
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Portrait & Quote Card -->
+                        <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+                            <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+                                <div
+                                    aria-hidden="true"
+                                    class="absolute -inset-3 rounded-box bg-secondary rotate-3 border-2 border-primary/20"
+                                ></div>
+                                <div
+                                    aria-hidden="true"
+                                    class="absolute -inset-3 rounded-box bg-primary -rotate-3 opacity-90"
+                                ></div>
+                                <div class="relative w-full h-full rounded-box overflow-hidden border-4 border-base-100 shadow-xl bg-base-200">
+                                    <Image
+                                        src="https://raw.githubusercontent.com/Jonatasndossantos/Jonatasndossantos/main/src/perfil.jfif"
+                                        alt={deck.slides.cover.name}
+                                        width={400}
+                                        height={400}
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                            </div>
+
+                            <blockquote class="mt-6 p-4 sm:p-5 rounded-box bg-base-200 border border-base-300 text-sm sm:text-base font-medium text-base-content/90 text-center max-w-sm shadow-sm">
+                                “{deck.slides.cover.quote}”
+                            </blockquote>
+                        </div>
+                    </div>
+
+                    <!-- Slide Footer Strip -->
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>Jônatas Nascimento (Jhon)</span>
+                        <span>01 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 2: WHO I AM (ROOTS & ESSENCE)                       -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="1"
+                    data-slide-title={deck.slides.whoAmI.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`2 / ${totalSlides}: ${deck.slides.whoAmI.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-1/3 bg-secondary"></div>
+                        <div class="w-2/3 bg-primary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+                        <div class="max-w-3xl space-y-2">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.whoAmI.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.whoAmI.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.whoAmI.highlight}
+                                </span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-base-content/80">
+                                {deck.slides.whoAmI.subtitle}
+                            </p>
+                        </div>
+
+                        <!-- 3 Story Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            {deck.slides.whoAmI.cards.map((card) => (
+                                <div class="p-6 rounded-box bg-base-200/80 border border-base-300 flex flex-col gap-3 shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <div class="size-11 rounded-box bg-primary text-primary-content flex items-center justify-center shadow-sm">
+                                            <Icon name={card.icon} class="size-5" aria-hidden="true" />
+                                        </div>
+                                        <span class="badge badge-secondary text-secondary-content font-bold text-xs">
+                                            {card.tag}
+                                        </span>
+                                    </div>
+                                    <h3 class="text-xl font-extrabold text-base-content pt-1">
+                                        {card.title}
+                                    </h3>
+                                    <p class="text-sm sm:text-base text-base-content/85 leading-relaxed">
+                                        {card.body}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <!-- Bottom Summary Strip -->
+                        <div class="p-4 sm:p-5 rounded-box bg-secondary text-secondary-content flex flex-col sm:flex-row sm:items-center gap-3 shadow-sm">
+                            <span class="badge badge-primary text-primary-content font-extrabold uppercase tracking-wider px-3 py-3 shrink-0">
+                                {deck.slides.whoAmI.bannerLabel}
+                            </span>
+                            <p class="font-bold text-sm sm:text-base">
+                                {deck.slides.whoAmI.bannerText}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.whoAmI.navTitle}</span>
+                        <span>02 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 3: PERSONAL LIFE & BAUDUCCO FAVORITE                -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="2"
+                    data-slide-title={deck.slides.personal.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`3 / ${totalSlides}: ${deck.slides.personal.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-2/3 bg-primary"></div>
+                        <div class="w-1/3 bg-secondary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+                        <div class="max-w-3xl space-y-2">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.personal.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.personal.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.personal.highlight}
+                                </span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-base-content/80">
+                                {deck.slides.personal.subtitle}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- 3 Personal Aspects -->
+                            <div class="lg:col-span-7 grid grid-cols-1 gap-4">
+                                {deck.slides.personal.items.map((item) => (
+                                    <div class="p-5 rounded-box bg-base-200/80 border border-base-300 flex items-start gap-4">
+                                        <div class="size-11 rounded-box bg-primary text-primary-content flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                            <Icon name={item.icon} class="size-5" aria-hidden="true" />
+                                        </div>
+                                        <div class="space-y-1">
+                                            <h3 class="text-lg font-extrabold text-base-content">
+                                                {item.title}
+                                            </h3>
+                                            <p class="text-sm sm:text-base text-base-content/85 leading-relaxed">
+                                                {item.body}
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <!-- Featured Bauducco Favorite Card -->
+                            <div class="lg:col-span-5 p-7 rounded-box bg-secondary text-secondary-content border-2 border-primary/25 flex flex-col justify-between gap-5 shadow-md relative overflow-hidden">
+                                <div class="space-y-4 relative z-10">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-primary-content text-xs font-extrabold uppercase tracking-wider shadow-sm">
+                                        <Icon name="lucide:coffee" class="size-4" aria-hidden="true" />
+                                        <span>{deck.slides.personal.favorite.badge}</span>
+                                    </span>
+
+                                    <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                                        {deck.slides.personal.favorite.title}
+                                    </h3>
+
+                                    <p class="text-base font-medium leading-relaxed opacity-95">
+                                        {deck.slides.personal.favorite.body}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest opacity-80 relative z-10 pt-2 border-t border-secondary-content/20">
+                                    <Icon name="lucide:award" class="size-4" aria-hidden="true" />
+                                    <span>{deck.slides.personal.favorite.footerTag}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.personal.navTitle}</span>
+                        <span>03 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 4: WHAT I DO AT BAUDUCCO                            -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="3"
+                    data-slide-title={deck.slides.role.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`4 / ${totalSlides}: ${deck.slides.role.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-1/3 bg-secondary"></div>
+                        <div class="w-2/3 bg-primary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+                        <div class="max-w-3xl space-y-1.5">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.role.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.role.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.role.highlight}
+                                </span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-base-content/80">
+                                {deck.slides.role.subtitle}
+                            </p>
+                        </div>
+
+                        <!-- Role Banner -->
+                        <div class="p-6 rounded-box bg-primary text-primary-content shadow-md flex flex-col gap-2">
+                            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-secondary-content text-xs font-extrabold uppercase tracking-wider">
+                                {deck.slides.role.roleBadge}
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-black leading-snug pt-1">
+                                {deck.slides.role.roleHeadline}
+                            </h3>
+                            <p class="text-sm sm:text-base text-primary-content/90 leading-relaxed">
+                                {deck.slides.role.roleSummary}
+                            </p>
+                        </div>
+
+                        <!-- 3 Practical Pillars -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {deck.slides.role.pillars.map((pillar) => (
+                                <div class="p-5 rounded-box bg-base-200/80 border border-base-300 flex flex-col gap-2.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2.5 py-1 rounded-md bg-secondary text-secondary-content font-black text-xs">
+                                            {pillar.step}
+                                        </span>
+                                        <Icon name={pillar.icon} class="size-5 text-primary" aria-hidden="true" />
+                                    </div>
+                                    <h4 class="text-lg font-extrabold text-base-content">
+                                        {pillar.title}
+                                    </h4>
+                                    <p class="text-sm text-base-content/85 leading-relaxed">
+                                        {pillar.body}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.role.navTitle}</span>
+                        <span>04 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 5: HOW I WORK WITH THE TEAM                         -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="4"
+                    data-slide-title={deck.slides.workStyle.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`5 / ${totalSlides}: ${deck.slides.workStyle.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-2/3 bg-primary"></div>
+                        <div class="w-1/3 bg-secondary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+                        <div class="max-w-3xl space-y-2">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.workStyle.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.workStyle.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.workStyle.highlight}
+                                </span>
+                            </h2>
+                            <p class="text-base sm:text-lg text-base-content/80">
+                                {deck.slides.workStyle.subtitle}
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 flex-1 items-stretch">
+                            {deck.slides.workStyle.values.map((val, idx) => (
+                                <div class="p-6 rounded-box bg-base-200 border border-base-300 flex flex-col justify-between gap-4 shadow-sm">
+                                    <div class="space-y-4">
+                                        <div class="size-12 rounded-box bg-secondary text-secondary-content flex items-center justify-center shadow-sm">
+                                            <Icon name={val.icon} class="size-6" aria-hidden="true" />
+                                        </div>
+                                        <h3 class="text-xl font-extrabold text-base-content leading-snug">
+                                            {val.title}
+                                        </h3>
+                                        <p class="text-sm sm:text-base text-base-content/85 leading-relaxed">
+                                            {val.body}
+                                        </p>
+                                    </div>
+                                    <span class="text-xs font-black tracking-widest text-primary uppercase">
+                                        0{idx + 1}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.workStyle.navTitle}</span>
+                        <span>05 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 6: PURPOSE & NEXT STEPS AT BAUDUCCO                 -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="5"
+                    data-slide-title={deck.slides.inspiration.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`6 / ${totalSlides}: ${deck.slides.inspiration.navTitle}`}
+                    class="ppt-slide hidden bg-base-100 border-2 border-base-300 rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full flex">
+                        <div class="w-1/3 bg-secondary"></div>
+                        <div class="w-2/3 bg-primary"></div>
+                    </div>
+
+                    <div class="flex-1 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+                        <div class="max-w-3xl space-y-2">
+                            <span class="text-xs font-extrabold tracking-widest uppercase text-primary block">
+                                {deck.slides.inspiration.eyebrow}
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-base-content">
+                                {deck.slides.inspiration.title}{" "}
+                                <span class="text-primary underline decoration-secondary decoration-4 underline-offset-4">
+                                    {deck.slides.inspiration.highlight}
+                                </span>
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
+                            <!-- Rich Dark Cocoa Contrast Card -->
+                            <div class="lg:col-span-6 p-7 sm:p-8 rounded-box bg-neutral text-neutral-content flex flex-col justify-between gap-5 shadow-lg">
+                                <span class="badge badge-secondary text-secondary-content font-extrabold uppercase tracking-wider px-3.5 py-3">
+                                    {deck.slides.inspiration.leftCard.badge}
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                                    {deck.slides.inspiration.leftCard.title}
+                                </h3>
+                                <p class="text-base text-neutral-content/90 leading-relaxed">
+                                    {deck.slides.inspiration.leftCard.body}
+                                </p>
+                            </div>
+
+                            <!-- Goals Checklist Card -->
+                            <div class="lg:col-span-6 p-7 sm:p-8 rounded-box bg-base-200 border border-base-300 flex flex-col justify-center gap-5">
+                                <h3 class="text-xl sm:text-2xl font-black text-base-content">
+                                    {deck.slides.inspiration.rightTitle}
+                                </h3>
+                                <ul class="space-y-4">
+                                    {deck.slides.inspiration.goals.map((goal) => (
+                                        <li class="flex items-start gap-3.5 p-3.5 rounded-box bg-base-100 border border-base-300 shadow-xs">
+                                            <div class="size-7 rounded-full bg-primary text-primary-content flex items-center justify-center shrink-0 mt-0.5">
+                                                <Icon name="lucide:check" class="size-4" aria-hidden="true" />
+                                            </div>
+                                            <span class="text-sm sm:text-base font-semibold text-base-content/90 leading-relaxed">
+                                                {goal}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-base-200/70 border-t border-base-300 flex items-center justify-between text-xs font-bold text-base-content/70">
+                        <span>{deck.slides.inspiration.navTitle}</span>
+                        <span>06 / 0{totalSlides}</span>
+                    </div>
+                </article>
+
+                <!-- ========================================================= -->
+                <!-- SLIDE 7: CLOSING / THANK YOU                              -->
+                <!-- ========================================================= -->
+                <article
+                    data-slide-index="6"
+                    data-slide-title={deck.slides.closing.navTitle}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`7 / ${totalSlides}: ${deck.slides.closing.navTitle}`}
+                    class="ppt-slide hidden bg-primary text-primary-content border-2 border-primary rounded-box shadow-2xl overflow-hidden relative flex-col justify-between min-h-[540px] lg:min-h-[600px]"
+                >
+                    <div aria-hidden="true" class="h-3 w-full bg-secondary"></div>
+
+                    <div class="flex-1 p-8 sm:p-12 lg:p-16 flex flex-col items-center justify-center text-center gap-6 max-w-3xl mx-auto">
+                        <span class="px-4 py-1.5 rounded-full bg-secondary text-secondary-content text-xs font-extrabold uppercase tracking-widest shadow-sm">
+                            {deck.slides.closing.eyebrow}
+                        </span>
+
+                        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                            {deck.slides.closing.title}
+                        </h2>
+
+                        <p class="text-lg sm:text-xl text-primary-content/90 leading-relaxed">
+                            {deck.slides.closing.subtitle}
+                        </p>
+
+                        <!-- Signature Pill -->
+                        <div class="flex items-center gap-4 px-6 py-3.5 rounded-box bg-base-100 text-base-content shadow-lg mt-2">
+                            <Image
+                                src="https://raw.githubusercontent.com/Jonatasndossantos/Jonatasndossantos/main/src/perfil.jfif"
+                                alt={deck.slides.cover.name}
+                                width={64}
+                                height={64}
+                                class="size-12 rounded-full object-cover border-2 border-secondary"
+                            />
+                            <div class="text-left">
+                                <p class="font-black text-base leading-tight">
+                                    {deck.slides.cover.name} (Jhon)
+                                </p>
+                                <p class="text-xs font-bold text-primary uppercase tracking-wider mt-0.5">
+                                    {deck.slides.closing.signatureRole}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Closing Interactive Buttons -->
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-4 print:hidden">
+                            <button
+                                type="button"
+                                data-deck-restart
+                                class="btn btn-secondary text-secondary-content font-extrabold rounded-box gap-2 cursor-pointer shadow-md"
+                            >
+                                <Icon name="lucide:rotate-ccw" class="size-4" aria-hidden="true" />
+                                <span>{deck.slides.closing.ctaRestart}</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                data-deck-open-grid
+                                class="btn btn-outline border-primary-content/40 text-primary-content hover:bg-primary-content hover:text-primary font-bold rounded-box gap-2 cursor-pointer"
+                            >
+                                <Icon name="lucide:layout-grid" class="size-4" aria-hidden="true" />
+                                <span>{deck.slides.closing.ctaGrid}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-10 py-3 bg-neutral text-neutral-content flex items-center justify-between text-xs font-bold">
+                        <span>Jônatas Nascimento dos Santos</span>
+                        <span>07 / 0{totalSlides}</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Bottom PowerPoint Navigation Dock -->
+        <footer
+            id="deck-footer-controls"
+            class="print:hidden relative z-30 w-full bg-base-100/90 backdrop-blur-md border-t border-base-300 px-4 sm:px-6 lg:px-10 py-3"
+        >
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <!-- Prev / Slide Dots / Next -->
+                <div class="flex items-center justify-between sm:justify-center gap-3 w-full sm:w-auto">
+                    <button
+                        id="btn-prev-slide"
+                        type="button"
+                        disabled
+                        class="btn btn-sm sm:btn-md btn-outline border-base-300 hover:border-primary hover:bg-primary hover:text-primary-content rounded-box gap-1.5 font-bold cursor-pointer disabled:opacity-40"
+                    >
+                        <Icon name="lucide:chevron-left" class="size-4" aria-hidden="true" />
+                        <span>{deck.toolbar.prev}</span>
+                    </button>
+
+                    <nav
+                        aria-label={deck.toolbar.slidesNavLabel}
+                        class="flex items-center gap-1.5 px-2 overflow-x-auto max-w-[55vw] sm:max-w-none"
+                    >
+                        {slideTitles.map((sTitle, idx) => (
+                            <button
+                                type="button"
+                                data-slide-dot={idx}
+                                aria-label={deck.toolbar.goToSlide
+                                    .replace(":num", String(idx + 1))
+                                    .replace(":title", sTitle)}
+                                title={`${idx + 1}. ${sTitle}`}
+                                aria-current={idx === 0 ? "step" : undefined}
+                                class:list={[
+                                    "h-8 min-w-8 px-2 rounded-box text-xs font-extrabold transition-all duration-200 motion-reduce:transition-none cursor-pointer",
+                                    idx === 0
+                                        ? "bg-primary text-primary-content shadow-sm"
+                                        : "bg-base-200 text-base-content/70 hover:bg-secondary hover:text-secondary-content",
+                                ]}
+                            >
+                                {idx + 1}
+                            </button>
+                        ))}
+                    </nav>
+
+                    <button
+                        id="btn-next-slide"
+                        type="button"
+                        class="btn btn-sm sm:btn-md btn-primary text-primary-content rounded-box gap-1.5 font-bold cursor-pointer shadow-sm"
+                    >
+                        <span>{deck.toolbar.next}</span>
+                        <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
+                    </button>
+                </div>
+
+                <!-- Keyboard Shortcut Hint -->
+                <p class="hidden lg:block text-xs font-medium text-base-content/65">
+                    {deck.toolbar.keyboardHint}
+                </p>
+            </div>
+        </footer>
+    </div>
+</Layout>
+
+<style>
+    /* Grid Sorter Mode */
+    #slides-container.is-grid-view {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        #slides-container.is-grid-view {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    #slides-container.is-grid-view .ppt-slide {
+        display: flex !important;
+        min-height: 420px;
+        cursor: pointer;
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    #slides-container.is-grid-view .ppt-slide:hover {
+        border-color: var(--color-primary);
+    }
+
+    /* Landscape PowerPoint PDF / Print Export */
+    @media print {
+        @page {
+            size: landscape;
+            margin: 0.4cm;
+        }
+
+        #slides-container {
+            display: block !important;
+        }
+
+        .ppt-slide {
+            display: flex !important;
+            min-height: 92vh !important;
+            page-break-after: always;
+            break-after: page;
+            box-shadow: none !important;
+        }
+
+        .ppt-slide:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+    }
+</style>
+
+<script>
+    function initBauduccoDeck() {
+        const root = document.getElementById("bauducco-deck-root");
+        if (!root || root.hasAttribute("data-deck-initialized")) return;
+        root.setAttribute("data-deck-initialized", "true");
+
+        const container = document.getElementById("slides-container");
+        const slides = Array.from(document.querySelectorAll<HTMLElement>(".ppt-slide"));
+        const dots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-slide-dot]"));
+        const prevBtn = document.getElementById("btn-prev-slide") as HTMLButtonElement | null;
+        const nextBtn = document.getElementById("btn-next-slide") as HTMLButtonElement | null;
+        const counterText = document.getElementById("deck-counter-text");
+        const progressBar = document.getElementById("deck-progress-bar");
+        const announcer = document.getElementById("slide-announcer");
+        const gridBtn = document.getElementById("btn-toggle-grid");
+        const gridBtnText = document.getElementById("btn-toggle-grid-text");
+        const printBtn = document.getElementById("btn-print-deck");
+        const fullscreenBtn = document.getElementById("btn-fullscreen-deck");
+        const fullscreenText = document.getElementById("btn-fullscreen-text");
+        const footerControls = document.getElementById("deck-footer-controls");
+
+        if (!container || !slides.length) return;
+
+        const total = slides.length;
+        const slideTemplate = root.dataset.slideTemplate || "Slide :current / :total";
+        const gridLabel = root.dataset.gridLabel || "Grid";
+        const singleLabel = root.dataset.singleLabel || "Slide";
+        const fullscreenLabel = root.dataset.fullscreenLabel || "Fullscreen";
+        const exitFullscreenLabel = root.dataset.exitFullscreenLabel || "Exit Fullscreen";
+
+        let currentIndex = 0;
+        let isGridView = false;
+
+        // Read initial slide from URL hash if present (#slide-3)
+        const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+        if (hashMatch) {
+            const parsed = parseInt(hashMatch[1], 10) - 1;
+            if (parsed >= 0 && parsed < total) {
+                currentIndex = parsed;
+            }
+        }
+
+        function updateDeckUI(announce = true) {
+            slides.forEach((slide, idx) => {
+                if (isGridView) {
+                    slide.classList.remove("hidden");
+                    slide.classList.add("flex");
+                    slide.classList.toggle("ring-4", idx === currentIndex);
+                    slide.classList.toggle("ring-primary", idx === currentIndex);
+                } else {
+                    const isActive = idx === currentIndex;
+                    slide.classList.toggle("hidden", !isActive);
+                    slide.classList.toggle("flex", isActive);
+                    slide.classList.remove("ring-4", "ring-primary");
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                const isActive = idx === currentIndex;
+                dot.classList.toggle("bg-primary", isActive);
+                dot.classList.toggle("text-primary-content", isActive);
+                dot.classList.toggle("shadow-sm", isActive);
+                dot.classList.toggle("bg-base-200", !isActive);
+                dot.classList.toggle("text-base-content/70", !isActive);
+                if (isActive) {
+                    dot.setAttribute("aria-current", "step");
+                } else {
+                    dot.removeAttribute("aria-current");
+                }
+            });
+
+            if (prevBtn) prevBtn.disabled = isGridView || currentIndex === 0;
+            if (nextBtn) nextBtn.disabled = isGridView || currentIndex === total - 1;
+            if (footerControls) footerControls.classList.toggle("opacity-60", isGridView);
+
+            const formattedCount = slideTemplate
+                .replace(":current", String(currentIndex + 1))
+                .replace(":total", String(total));
+
+            if (counterText) counterText.textContent = formattedCount;
+            if (progressBar) {
+                progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+            }
+
+            const activeTitle = slides[currentIndex]?.dataset.slideTitle || "";
+            if (announce && announcer) {
+                announcer.textContent = `${formattedCount} — ${activeTitle}`;
+            }
+
+            history.replaceState(null, "", `#slide-${currentIndex + 1}`);
+        }
+
+        function goToSlide(index: number) {
+            const clamped = Math.max(0, Math.min(total - 1, index));
+            currentIndex = clamped;
+            if (isGridView) {
+                setGridMode(false);
+            } else {
+                updateDeckUI(true);
+            }
+            window.scrollTo({ top: 0 });
+        }
+
+        function setGridMode(enabled: boolean) {
+            isGridView = enabled;
+            container?.classList.toggle("is-grid-view", isGridView);
+            if (gridBtn) {
+                gridBtn.setAttribute("aria-pressed", String(isGridView));
+                gridBtn.setAttribute("aria-label", isGridView ? singleLabel : gridLabel);
+            }
+            if (gridBtnText) {
+                gridBtnText.textContent = isGridView ? singleLabel : gridLabel;
+            }
+            updateDeckUI(false);
+        }
+
+        prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
+        nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+        dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                const idx = Number(dot.dataset.slideDot || 0);
+                goToSlide(idx);
+            });
+        });
+
+        document.querySelectorAll("[data-deck-next]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                goToSlide(currentIndex + 1);
+            });
+        });
+
+        document.querySelectorAll("[data-deck-restart]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                goToSlide(0);
+            });
+        });
+
+        document.querySelectorAll("[data-deck-open-grid]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                setGridMode(true);
+            });
+        });
+
+        slides.forEach((slide, idx) => {
+            slide.addEventListener("click", () => {
+                if (isGridView) {
+                    goToSlide(idx);
+                }
+            });
+        });
+
+        gridBtn?.addEventListener("click", () => setGridMode(!isGridView));
+        printBtn?.addEventListener("click", () => window.print());
+
+        fullscreenBtn?.addEventListener("click", async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch {
+                // Ignore if browser blocks fullscreen API
+            }
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+            const isFull = Boolean(document.fullscreenElement);
+            fullscreenBtn?.setAttribute("aria-pressed", String(isFull));
+            fullscreenBtn?.setAttribute("aria-label", isFull ? exitFullscreenLabel : fullscreenLabel);
+            if (fullscreenText) {
+                fullscreenText.textContent = isFull ? exitFullscreenLabel : fullscreenLabel;
+            }
+        });
+
+        // Keyboard Navigation (PowerPoint style)
+        document.addEventListener("keydown", (e) => {
+            if (!document.getElementById("bauducco-deck-root")) return;
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+
+            if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+                if (!isGridView && activeTag !== "BUTTON" && activeTag !== "A") {
+                    e.preventDefault();
+                    goToSlide(currentIndex + 1);
+                } else if (!isGridView && (e.key === "ArrowRight" || e.key === "PageDown")) {
+                    e.preventDefault();
+                    goToSlide(currentIndex + 1);
+                }
+            } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+                if (!isGridView) {
+                    e.preventDefault();
+                    goToSlide(currentIndex - 1);
+                }
+            } else if (e.key === "Home") {
+                e.preventDefault();
+                goToSlide(0);
+            } else if (e.key === "End") {
+                e.preventDefault();
+                goToSlide(total - 1);
+            } else if (e.key === "g" || e.key === "G") {
+                e.preventDefault();
+                setGridMode(!isGridView);
+            } else if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                fullscreenBtn?.click();
+            } else if (/^[1-9]$/.test(e.key)) {
+                const targetIdx = parseInt(e.key, 10) - 1;
+                if (targetIdx < total) {
+                    e.preventDefault();
+                    goToSlide(targetIdx);
+                }
+            }
+        });
+
+        // Touch Swipe Support for Mobile / Tablet
+        let touchStartX = 0;
+        let touchStartY = 0;
+        container.addEventListener(
+            "touchstart",
+            (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            },
+            { passive: true },
+        );
+
+        container.addEventListener(
+            "touchend",
+            (e) => {
+                if (isGridView) return;
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                const dy = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    if (dx < 0) goToSlide(currentIndex + 1);
+                    else goToSlide(currentIndex - 1);
+                }
+            },
+            { passive: true },
+        );
+
+        updateDeckUI(false);
+    }
+
+    document.addEventListener("astro:page-load", initBauduccoDeck);
+    initBauduccoDeck();
+</script>

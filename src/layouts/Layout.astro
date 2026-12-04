@@ -11,6 +11,8 @@ interface Props {
 	lang?: string;
 	canonicalUrl?: string;
 	image?: string;
+	forceTheme?: string;
+	hideChrome?: boolean;
 }
 
 const {
@@ -19,6 +21,8 @@ const {
 	lang = "en",
 	canonicalUrl: customCanonicalUrl,
 	image = "/og-image.png",
+	forceTheme,
+	hideChrome = false,
 } = Astro.props;
 
 const ogTitle =
@@ -46,7 +50,7 @@ const __ = await useTranslator(lang);
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth scroll-pt-[110px]">
+<html lang={lang} data-theme={forceTheme || undefined} class="scroll-pt-[110px]">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -121,8 +125,15 @@ const __ = await useTranslator(lang);
 		</script>
 
 		<!-- Theme Initialization -->
-		<script is:inline>
+		<script is:inline define:vars={{ forceTheme }}>
 			(function () {
+				if (forceTheme) {
+					document.documentElement.setAttribute(
+						"data-theme",
+						forceTheme,
+					);
+					return;
+				}
 				const savedTheme = localStorage.getItem("theme");
 				if (savedTheme) {
 					document.documentElement.setAttribute(
@@ -185,23 +196,31 @@ const __ = await useTranslator(lang);
 		>
 			{__("Skip to content")}
 		</a>
-		<div class="drawer drawer-end">
-			<!-- Drawer toggle -> linked to the hamburger button in NavBar -->
-			<input id="mobile-menu" type="checkbox" class="drawer-toggle" />
+		{hideChrome ? (
+			<main id="main-content" class="flex-1 w-full">
+				<slot />
+			</main>
+		) : (
+			<>
+				<div class="drawer drawer-end">
+					<!-- Drawer toggle -> linked to the hamburger button in NavBar -->
+					<input id="mobile-menu" type="checkbox" class="drawer-toggle" />
 
-			<div class="drawer-content flex flex-col">
-				<NavBar lang={lang} />
-				<main id="main-content" class="flex-1 w-full">
-					<slot />
-				</main>
-			</div>
+					<div class="drawer-content flex flex-col">
+						<NavBar lang={lang} />
+						<main id="main-content" class="flex-1 w-full">
+							<slot />
+						</main>
+					</div>
 
-			<!-- Component containing the .drawer-side structure -->
-			<MobileDrawer lang={lang} />
-		</div>
+					<!-- Component containing the .drawer-side structure -->
+					<MobileDrawer lang={lang} />
+				</div>
 
-		<!-- if not footer -->
-		<Footer lang={lang} />
+				<!-- if not footer -->
+				<Footer lang={lang} />
+			</>
+		)}
 
 		<!-- global styles for HTML scroll-behavior removed to avoid conflicts with Lenis -->
 	</body>
